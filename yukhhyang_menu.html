@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>육향 참숯구이 메뉴판</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+      background: #f9f6f1;
+      color: #222;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 32px 20px 16px;
+      background: #fff;
+      border-bottom: 3px solid #c0392b;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #1a1a1a;
+    }
+    header h1 span { color: #c0392b; }
+    header p { font-size: 0.95rem; color: #888; margin-top: 6px; letter-spacing: 2px; }
+
+    .menu-container {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 680px) {
+      .menu-container { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.8rem; }
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .section-title {
+      background: #c0392b;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      letter-spacing: 3px;
+    }
+    .section-title.green { background: #2e7d4f; }
+    .section-title.navy  { background: #1a3a5c; }
+
+    table { width: 100%; border-collapse: collapse; }
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.18s;
+      border-bottom: 1px solid #f0ece6;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fdf3f3; }
+    td { padding: 13px 18px; vertical-align: middle; }
+    .item-name { font-weight: 700; font-size: 1.05rem; }
+    .item-sub  { font-size: 0.78rem; color: #888; margin-left: 4px; }
+    .item-price {
+      text-align: right;
+      font-weight: 800;
+      color: #c0392b;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 92%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px 12px;
+      border-bottom: 2px solid #f0ece6;
+    }
+    .modal-header h2 { font-size: 1.35rem; font-weight: 900; color: #1a1a1a; }
+    .price-badge {
+      background: #c0392b; color: #fff;
+      border-radius: 20px; padding: 4px 14px;
+      font-size: 1rem; font-weight: 700;
+    }
+    .close-btn {
+      background: none; border: none;
+      font-size: 1.5rem; cursor: pointer;
+      color: #aaa; line-height: 1; margin-left: 12px;
+    }
+    .close-btn:hover { color: #c0392b; }
+
+    .modal-body { padding: 18px 22px 24px; }
+    .modal-section-title {
+      font-size: 0.85rem; font-weight: 700; color: #c0392b;
+      letter-spacing: 2px; margin: 16px 0 8px;
+    }
+    .modal-section-title:first-child { margin-top: 0; }
+    .desc-text { font-size: 0.97rem; line-height: 1.7; color: #333; }
+
+    .nutrient-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .nutrient-card {
+      background: #f9f6f1;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .nutrient-card .n-label { font-size: 0.75rem; color: #888; margin-bottom: 4px; }
+    .nutrient-card .n-value { font-size: 1.05rem; font-weight: 700; color: #1a1a1a; }
+
+    .ingredient-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .ingredient-chip {
+      background: #fdf3f3; border: 1px solid #e8c5c5;
+      border-radius: 20px; padding: 4px 12px;
+      font-size: 0.82rem; color: #c0392b;
+    }
+
+    .review-event {
+      background: #e8f5ee; border: 1.5px solid #2e7d4f;
+      border-radius: 8px; padding: 12px 18px;
+      font-size: 0.92rem; color: #2e7d4f; font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>육 향 <span>肉香</span> 참 숯 구 이</h1>
+  <p>메뉴를 클릭하면 재료 · 영양소 · 부위 설명을 확인할 수 있습니다</p>
+</header>
+
+<div class="menu-container">
+
+  <!-- 고기류 -->
+  <div class="section">
+    <div class="section-title">고 기 류</div>
+    <table><tbody>
+      <tr onclick="openModal('돼지갈비')">
+        <td class="item-name">돼지갈비 <span class="item-sub">300g [국내산]</span></td>
+        <td class="item-price">18,000</td>
+      </tr>
+      <tr onclick="openModal('생목살')">
+        <td class="item-name">생 목 살 <span class="item-sub">200g [국내산]</span></td>
+        <td class="item-price">17,000</td>
+      </tr>
+      <tr onclick="openModal('생삼겹')">
+        <td class="item-name">생 삼 겹 <span class="item-sub">200g [국내산]</span></td>
+        <td class="item-price">17,000</td>
+      </tr>
+      <tr onclick="openModal('차돌박이')">
+        <td class="item-name">차돌박이 <span class="item-sub">180g [국내산]</span></td>
+        <td class="item-price">18,000</td>
+      </tr>
+      <tr onclick="openModal('통항정살')">
+        <td class="item-name">통항정살 <span class="item-sub">180g [국내산]</span></td>
+        <td class="item-price">19,000</td>
+      </tr>
+      <tr onclick="openModal('소갈비살')">
+        <td class="item-name">소갈비살 <span class="item-sub">180g [미국산]</span></td>
+        <td class="item-price">20,000</td>
+      </tr>
+      <tr onclick="openModal('관자')">
+        <td class="item-name">관 자</td>
+        <td class="item-price">10,000</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <!-- 간편식사류 -->
+  <div class="section">
+    <div class="section-title">간 편 식 사 류</div>
+    <table><tbody>
+      <tr onclick="openModal('열무물냉면')">
+        <td class="item-name">열무 물냉면</td>
+        <td class="item-price">6,000</td>
+      </tr>
+      <tr onclick="openModal('열무비빔냉면')">
+        <td class="item-name">열무 비빔냉면</td>
+        <td class="item-price">6,000</td>
+      </tr>
+      <tr onclick="openModal('계란찜')">
+        <td class="item-name">계란찜</td>
+        <td class="item-price">4,000</td>
+      </tr>
+      <tr onclick="openModal('된장찌개')">
+        <td class="item-name">된장찌개</td>
+        <td class="item-price">4,000</td>
+      </tr>
+      <tr onclick="openModal('공기밥')">
+        <td class="item-name">공기밥</td>
+        <td class="item-price">1,000</td>
+      </tr>
+      <tr onclick="openModal('날치알주먹밥')">
+        <td class="item-name">날치알 주먹밥</td>
+        <td class="item-price">3,000</td>
+      </tr>
+      <tr onclick="openModal('누룽지')">
+        <td class="item-name">누룽지</td>
+        <td class="item-price">3,000</td>
+      </tr>
+      <tr onclick="openModal('미나리')">
+        <td class="item-name">미나리</td>
+        <td class="item-price">3,000</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <!-- 특별메뉴 -->
+  <div class="section">
+    <div class="section-title green">특 별 메 뉴</div>
+    <table><tbody>
+      <tr onclick="openModal('오돌뼈')">
+        <td class="item-name">오돌뼈</td>
+        <td class="item-price">18,000</td>
+      </tr>
+      <tr onclick="openModal('닭똥집')">
+        <td class="item-name">닭똥집</td>
+        <td class="item-price">18,000</td>
+      </tr>
+      <tr onclick="openModal('무뼈닭발')">
+        <td class="item-name">무뼈닭발</td>
+        <td class="item-price">18,000</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <!-- 주류/음료 -->
+  <div class="section">
+    <div class="section-title navy">주 류 / 음 료</div>
+    <table><tbody>
+      <tr onclick="openModal('소주')">
+        <td class="item-name">소주</td>
+        <td class="item-price">4,000</td>
+      </tr>
+      <tr onclick="openModal('맥주')">
+        <td class="item-name">맥주</td>
+        <td class="item-price">4,000</td>
+      </tr>
+      <tr onclick="openModal('막걸리')">
+        <td class="item-name">막걸리</td>
+        <td class="item-price">4,000</td>
+      </tr>
+      <tr onclick="openModal('청하')">
+        <td class="item-name">청하</td>
+        <td class="item-price">6,000</td>
+      </tr>
+      <tr onclick="openModal('복분자')">
+        <td class="item-name">복분자</td>
+        <td class="item-price">15,000</td>
+      </tr>
+      <tr onclick="openModal('음료')">
+        <td class="item-name">음료</td>
+        <td class="item-price">2,000</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+</div>
+
+<!-- 리뷰 이벤트 배너 -->
+<div style="max-width:960px;margin:0 auto 40px;padding:0 16px;">
+  <div class="review-event">
+    &#128247; 리뷰 이벤트 &mdash; 음료 or 날치알 주먹밥 [선택 하나 서비스]
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="price-badge" id="modalPrice"></span>
+        <button class="close-btn" onclick="closeModal()">&#x2715;</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+var menuData = {
+  "돼지갈비": {
+    price: "18,000원",
+    description: "돼지의 갈비뼈 주위 살코기로, 결이 살아 있어 씹는 맛이 풍부합니다. 참숯에 구우면 겉은 바삭하고 속은 촉촉한 식감을 즐길 수 있습니다.",
+    cut: "갈비뼈(Rib)에 붙어 있는 살로 근육간 지방(마블링)이 풍부해 풍미가 진합니다. 300g 1인분 기준 국내산 돼지로 제공됩니다.",
+    ingredients: ["돼지 갈비", "소금", "후추", "마늘"],
+    nutrition: {"칼로리":"320kcal","단백질":"22g","지방":"24g","탄수화물":"2g","나트륨":"380mg","콜레스테롤":"75mg"}
+  },
+  "생목살": {
+    price: "17,000원",
+    description: "돼지 목 부위의 생고기로 근내지방이 고르게 분포되어 부드럽고 고소한 맛이 특징입니다.",
+    cut: "목살(Boston Butt)은 돼지 목덜미~어깨 사이 부위로 근육 사이 지방이 많아 구이용으로 최적입니다. 마블링이 풍부해 육즙이 넘칩니다.",
+    ingredients: ["돼지 목살", "소금", "참기름"],
+    nutrition: {"칼로리":"290kcal","단백질":"20g","지방":"22g","탄수화물":"0g","나트륨":"310mg","콜레스테롤":"70mg"}
+  },
+  "생삼겹": {
+    price: "17,000원",
+    description: "지방과 살코기가 세 겹으로 교차하는 부위로, 구울수록 지방이 녹아 고소한 풍미가 극대화됩니다.",
+    cut: "삼겹살(Pork Belly)은 복부 부위로 지방층과 살코기가 교대로 쌓인 구조입니다. 참숯 직화로 여분의 지방을 제거하면 더 담백하게 즐길 수 있습니다.",
+    ingredients: ["돼지 삼겹살", "소금", "들기름"],
+    nutrition: {"칼로리":"395kcal","단백질":"17g","지방":"35g","탄수화물":"0g","나트륨":"290mg","콜레스테롤":"82mg"}
+  },
+  "차돌박이": {
+    price: "18,000원",
+    description: "소 앞가슴 부위의 얇은 차돌박이로, 하얀 지방과 붉은 살이 어우러져 녹진한 맛이 납니다.",
+    cut: "차돌박이(Brisket Point)는 소 앞가슴의 지방이 많은 부위를 얇게 썬 것입니다. 짧은 시간 빠르게 구워야 부드럽고 고소한 맛을 살릴 수 있습니다.",
+    ingredients: ["소 차돌박이"],
+    nutrition: {"칼로리":"350kcal","단백질":"14g","지방":"32g","탄수화물":"0g","나트륨":"240mg","콜레스테롤":"88mg"}
+  },
+  "통항정살": {
+    price: "19,000원",
+    description: "돼지 항정살 전체를 통으로 제공하는 메뉴로, 특유의 쫄깃한 식감과 고소한 맛이 일품입니다.",
+    cut: "항정살(Jowl Meat)은 돼지 목덜미 끝~턱 사이에 위치한 소량 부위입니다. 쫀득하고 탱글한 식감이 특징이며, 마블링이 균일해 어떻게 구워도 맛있습니다.",
+    ingredients: ["돼지 항정살", "소금", "후추"],
+    nutrition: {"칼로리":"310kcal","단백질":"21g","지방":"25g","탄수화물":"0g","나트륨":"320mg","콜레스테롤":"78mg"}
+  },
+  "소갈비살": {
+    price: "20,000원",
+    description: "소 갈비뼈 주변 살코기로 풍부한 마블링과 깊은 육향을 자랑합니다. 미국산 프리미엄 소고기로 제공됩니다.",
+    cut: "갈비살(Short Rib Meat)은 소의 6~8번 늑골에 붙어 있는 살입니다. 근육 활동이 많아 육향이 강하고, 마블링이 풍부해 쫄깃하면서도 부드럽습니다.",
+    ingredients: ["소 갈비살", "소금", "후추"],
+    nutrition: {"칼로리":"380kcal","단백질":"26g","지방":"30g","탄수화물":"0g","나트륨":"280mg","콜레스테롤":"95mg"}
+  },
+  "관자": {
+    price: "10,000원",
+    description: "가리비 관자로 부드러운 식감과 달콤한 바다 향이 특징입니다. 참숯 직화로 겉면을 살짝 그을려 먹으면 최고입니다.",
+    cut: "관자(Scallop Adductor)는 가리비의 폐각근으로 조개를 여닫는 강한 근육입니다. 단백질이 풍부하고 저지방이며, 타우린 함량이 높아 피로 회복에도 좋습니다.",
+    ingredients: ["관자(가리비)", "소금", "버터", "마늘"],
+    nutrition: {"칼로리":"90kcal","단백질":"17g","지방":"1g","탄수화물":"4g","나트륨":"310mg","콜레스테롤":"38mg"}
+  },
+  "열무물냉면": {
+    price: "6,000원",
+    description: "열무김치 국물로 만든 시원하고 새콤한 물냉면입니다. 고기와 함께 먹으면 입안을 개운하게 해줍니다.",
+    cut: "열무(국내산)는 무의 어린 잎줄기 채소로, 비타민 C와 철분이 풍부합니다. 아삭한 식감과 새콤한 맛이 고기의 느끼함을 잡아줍니다.",
+    ingredients: ["냉면 면", "열무김치(국내산)", "오이", "삶은 달걀", "식초", "설탕", "소금"],
+    nutrition: {"칼로리":"290kcal","단백질":"8g","지방":"3g","탄수화물":"55g","나트륨":"920mg","콜레스테롤":"80mg"}
+  },
+  "열무비빔냉면": {
+    price: "6,000원",
+    description: "열무김치와 고추장 양념으로 버무린 비빔냉면으로 매콤하고 새콤달콤한 맛이 특징입니다.",
+    cut: "고춧가루(국내산)의 캡사이신이 식욕을 돋우고 지방 분해를 도와줍니다. 열무(국내산)는 조리 전 충분히 절여 영양소를 보존합니다.",
+    ingredients: ["냉면 면", "열무김치(국내산)", "고추장", "고춧가루(국내산)", "참기름", "오이", "삶은 달걀"],
+    nutrition: {"칼로리":"330kcal","단백질":"9g","지방":"5g","탄수화물":"62g","나트륨":"1,050mg","콜레스테롤":"80mg"}
+  },
+  "계란찜": {
+    price: "4,000원",
+    description: "부드럽고 폭신한 국내산 달걀찜입니다. 뚝배기에서 보글보글 끓여 나와 따뜻하게 즐길 수 있습니다.",
+    cut: "달걀(국내산)은 단백질·비타민 D·B12·셀레늄이 풍부한 완전식품입니다. 수란 방식으로 쪄 소화 흡수율이 높습니다.",
+    ingredients: ["달걀(국내산)", "멸치육수", "소금", "참기름", "파"],
+    nutrition: {"칼로리":"160kcal","단백질":"12g","지방":"11g","탄수화물":"3g","나트륨":"420mg","콜레스테롤":"370mg"}
+  },
+  "된장찌개": {
+    price: "4,000원",
+    description: "구수한 한국 전통 된장으로 끓인 찌개로 두부, 호박, 버섯 등이 들어갑니다.",
+    cut: "된장은 발효 콩에서 추출한 전통 장류로 이소플라본·프로바이오틱스가 풍부합니다. 고기 구이와 함께하면 나트륨·단백질 균형을 맞출 수 있습니다.",
+    ingredients: ["된장", "두부", "호박", "버섯", "감자", "양파", "대파", "멸치육수", "고추"],
+    nutrition: {"칼로리":"130kcal","단백질":"9g","지방":"5g","탄수화물":"13g","나트륨":"1,200mg","콜레스테롤":"5mg"}
+  },
+  "공기밥": {
+    price: "1,000원",
+    description: "매일 새로 지은 국내산 쌀밥입니다.",
+    cut: "국내산 햅쌀을 사용합니다. 탄수화물 에너지원으로 고기 구이와 최고의 궁합을 자랑합니다.",
+    ingredients: ["쌀(국내산)", "물"],
+    nutrition: {"칼로리":"300kcal","단백질":"5g","지방":"1g","탄수화물":"66g","나트륨":"5mg","콜레스테롤":"0mg"}
+  },
+  "날치알주먹밥": {
+    price: "3,000원",
+    description: "날치알을 넣어 만든 고소하고 짭조름한 주먹밥입니다.",
+    cut: "날치알(수입산)은 오메가-3 지방산이 풍부하며 톡톡 터지는 식감이 특징입니다. 참기름과 함께 버무려 고소함을 더했습니다.",
+    ingredients: ["쌀(국내산)", "날치알(수입산)", "참기름", "소금", "김"],
+    nutrition: {"칼로리":"210kcal","단백질":"7g","지방":"4g","탄수화물":"37g","나트륨":"480mg","콜레스테롤":"55mg"}
+  },
+  "누룽지": {
+    price: "3,000원",
+    description: "솥에서 긁어낸 구수한 누룽지를 뜨거운 물에 불려 제공합니다.",
+    cut: "고온에서 밥이 눌러붙어 형성된 메일라르 반응 생성물로 구수한 향이 납니다. 소화를 돕고 속을 편안하게 해줍니다.",
+    ingredients: ["쌀(국내산)", "물"],
+    nutrition: {"칼로리":"180kcal","단백질":"4g","지방":"1g","탄수화물":"40g","나트륨":"10mg","콜레스테롤":"0mg"}
+  },
+  "미나리": {
+    price: "3,000원",
+    description: "신선한 미나리를 고기와 함께 즐기는 쌈 채소입니다.",
+    cut: "미나리(국내산)는 비타민 C·K, 철분, 칼슘이 풍부한 수생 허브입니다. 고기의 기름기와 함께 먹으면 영양 균형을 맞추고 입안을 상쾌하게 합니다.",
+    ingredients: ["미나리(국내산)"],
+    nutrition: {"칼로리":"18kcal","단백질":"2g","지방":"0.3g","탄수화물":"3g","나트륨":"50mg","콜레스테롤":"0mg"}
+  },
+  "오돌뼈": {
+    price: "18,000원",
+    description: "돼지 연골 부위를 구운 메뉴로 오독오독 씹히는 독특한 식감이 매력적입니다.",
+    cut: "오돌뼈는 돼지 목뼈 또는 갈비 연골 부위입니다. 콜라겐과 칼슘이 풍부하고 지방 함량이 낮습니다. 뼈 자체까지 씹어 먹을 수 있습니다.",
+    ingredients: ["돼지 연골(국내산)", "소금", "후추", "마늘"],
+    nutrition: {"칼로리":"220kcal","단백질":"18g","지방":"14g","탄수화물":"1g","나트륨":"350mg","콜레스테롤":"65mg"}
+  },
+  "닭똥집": {
+    price: "18,000원",
+    description: "닭의 근위(모래주머니) 부위로 쫄깃한 식감과 특유의 고소한 맛이 특징입니다.",
+    cut: "닭똥집(Gizzard/근위)은 닭의 소화기관으로 근육층이 두꺼워 매우 탄탄합니다. 고단백 저지방 부위로 철분과 아연이 풍부합니다.",
+    ingredients: ["닭 근위(국내산)", "소금", "후추", "고춧가루"],
+    nutrition: {"칼로리":"140kcal","단백질":"24g","지방":"4g","탄수화물":"2g","나트륨":"420mg","콜레스테롤":"250mg"}
+  },
+  "무뼈닭발": {
+    price: "18,000원",
+    description: "뼈를 제거한 닭발을 매콤하게 양념한 메뉴입니다. 콜라겐이 풍부하고 매콤한 양념이 일품입니다.",
+    cut: "닭발(Chicken Feet)은 피부와 연골로 이루어진 부위로 콜라겐 함량이 매우 높습니다. 관절 건강과 피부 탄력에 도움을 주는 것으로 알려져 있습니다.",
+    ingredients: ["닭발(국내산)", "고추장", "고춧가루(국내산)", "마늘", "생강", "설탕", "참기름"],
+    nutrition: {"칼로리":"200kcal","단백질":"16g","지방":"10g","탄수화물":"12g","나트륨":"780mg","콜레스테롤":"90mg"}
+  },
+  "소주": {
+    price: "4,000원",
+    description: "국내 대표 주류로 고기 구이와 최고의 궁합입니다.",
+    cut: "희석식 소주로 알코올 도수 약 16~17%입니다. 고기 구이와 함께 즐기면 풍미가 배가됩니다.",
+    ingredients: ["주정", "정제수", "감미료"],
+    nutrition: {"칼로리":"320kcal","단백질":"0g","지방":"0g","탄수화물":"5g","나트륨":"0mg","알코올":"약 16.9%"}
+  },
+  "맥주": {
+    price: "4,000원",
+    description: "시원한 생맥주 또는 병맥주입니다.",
+    cut: "발효 보리 맥주로 알코올 도수 약 4~5%입니다. 탄산이 기름진 고기를 깔끔하게 정리해 줍니다.",
+    ingredients: ["보리", "홉", "효모", "정제수"],
+    nutrition: {"칼로리":"150kcal","단백질":"1g","지방":"0g","탄수화물":"13g","나트륨":"15mg","알코올":"약 4.5%"}
+  },
+  "막걸리": {
+    price: "4,000원",
+    description: "구수하고 달콤한 전통 쌀막걸리입니다.",
+    cut: "전통 발효 방식으로 만든 쌀막걸리로 유산균과 비타민 B군이 풍부합니다. 달콤하고 새콤한 맛이 고기와 잘 어울립니다.",
+    ingredients: ["쌀(국내산)", "누룩", "정제수"],
+    nutrition: {"칼로리":"190kcal","단백질":"2g","지방":"0.5g","탄수화물":"18g","나트륨":"5mg","알코올":"약 6%"}
+  },
+  "청하": {
+    price: "6,000원",
+    description: "순하고 깔끔한 청주 계열의 청하입니다.",
+    cut: "청주 계열 주류로 알코올 도수 약 13%입니다. 소주보다 부드럽고 맥주보다 도수가 높아 천천히 즐기기 좋습니다.",
+    ingredients: ["쌀", "누룩", "정제수", "주정"],
+    nutrition: {"칼로리":"200kcal","단백질":"0g","지방":"0g","탄수화물":"8g","나트륨":"0mg","알코올":"약 13%"}
+  },
+  "복분자": {
+    price: "15,000원",
+    description: "복분자(블랙라즈베리)로 만든 과실주로 새콤달콤하고 진한 풍미가 특징입니다.",
+    cut: "복분자(Rubus coreanus)는 항산화 성분인 안토시아닌이 풍부한 국내산 과일입니다. 여성 고객에게 특히 인기 있는 과실주입니다.",
+    ingredients: ["복분자", "쌀", "누룩", "설탕", "정제수"],
+    nutrition: {"칼로리":"250kcal","단백질":"0.5g","지방":"0g","탄수화물":"25g","나트륨":"5mg","알코올":"약 15%"}
+  },
+  "음료": {
+    price: "2,000원",
+    description: "콜라, 사이다, 오렌지주스 등 소프트드링크입니다.",
+    cut: "고기 구이 후 달콤한 탄산음료로 마무리하거나, 음주 중간에 수분 보충을 위해 드시기를 권장합니다.",
+    ingredients: ["탄산수", "당류", "향료", "색소"],
+    nutrition: {"칼로리":"100~150kcal","단백질":"0g","지방":"0g","탄수화물":"25~38g","나트륨":"30mg","카페인":"0~34mg"}
+  }
+};
+
+function openModal(name) {
+  var data = menuData[name];
+  if (!data) return;
+
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('modalPrice').textContent = data.price;
+
+  var nKeys = Object.keys(data.nutrition);
+  var nHTML = nKeys.map(function(k) {
+    return '<div class="nutrient-card"><div class="n-label">' + k + '</div><div class="n-value">' + data.nutrition[k] + '</div></div>';
+  }).join('');
+
+  var iHTML = data.ingredients.map(function(i) {
+    return '<span class="ingredient-chip">' + i + '</span>';
+  }).join('');
+
+  document.getElementById('modalBody').innerHTML =
+    '<div class="modal-section-title">메뉴 설명</div>' +
+    '<p class="desc-text">' + data.description + '</p>' +
+    '<div class="modal-section-title">부위 설명</div>' +
+    '<p class="desc-text">' + data.cut + '</p>' +
+    '<div class="modal-section-title">주요 재료</div>' +
+    '<div class="ingredient-list">' + iHTML + '</div>' +
+    '<div class="modal-section-title">영양 정보 (1인분 기준)</div>' +
+    '<div class="nutrient-grid">' + nHTML + '</div>';
+
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
