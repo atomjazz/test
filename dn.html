@@ -1,941 +1,414 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>다낭 가족여행 가이드</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다낭·호이안 가족 여행 가이드</title>
+  <!-- Tailwind CSS 모바일 스타일링 엔진 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- React 및 JSX 해석을 위한 독립 실행 엔진 -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    /* 가로 스크롤 메뉴 바 스크롤바 숨김 처리 */
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scroll-bar-width: none; }
+  </style>
 </head>
-<body>
-    <div id="root"></div>
+<body class="bg-slate-100">
 
-    <script type="text/babel">
-        
-        // 1. 여기에 제가 제공해 드린 JSX 코드 내용을 그대로 붙여넣으세요!
-        // (단, 코드 맨 밑에 있는 'export default function App' 부분은 제외합니다)
-import React, { useState, useEffect, useRef } from 'react';
+  <div id="root"></div>
 
-// 여행 일정 데이터 정의
-const itineraryData = [
-  {
-    day: 1,
-    theme: "다낭 시내 정복 & 낭만의 미케비치",
-    intro: "첫날은 가벼운 시내 쇼핑과 명소 투어로 시작하여, 아름다운 미케비치 해변에서 여유를 만끽합니다.",
-    items: [
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // ==========================================
+    // 💡여기에 발급받으신 제미나이 API Key를 입력하세요!
+    // ==========================================
+    const apiKey = "여기에_아버님의_API_KEY를_넣으세요"; 
+
+    // 여행 코스 원본 데이터
+    const itineraryData = [
       {
-        time: "10:30",
-        title: "한시장 (Han Market)",
-        description: "다낭 최고의 전통시장. 아이의 아오자이(베트남 전통의상)나 크록스, 지비츠, 아기자기한 동남아풍 원피스를 아주 저렴하게 쇼핑할 수 있습니다.",
-        kidsTip: "초1 딸아이가 직접 마음에 드는 지비츠를 고르게 해주세요! 한시장 2층에서 아오자이를 맞추면 1~2시간 내로 숙소로 배달받을 수 있어요.",
-        mapId: "han-market",
-        geo: { x: 210, y: 190 },
-        googleUrl: "https://maps.google.com/?q=Han+Market+Da+Nang"
+        day: 1,
+        theme: "다낭 시내 정복 & 낭만의 미케비치",
+        intro: "첫날은 가벼운 시내 쇼핑과 명소 투어로 시작하여, 아름다운 미케비치 해변에서 여유를 만끽합니다.",
+        items: [
+          { time: "10:30", title: "한시장 (Han Market)", description: "다낭 최고의 전통시장. 아이의 아오자이나 크록스, 지비츠, 아기자기한 원피스를 아주 저렴하게 쇼핑할 수 있습니다.", kidsTip: "초1 딸아이가 직접 마음에 드는 지비츠를 고르게 해주세요! 2층에서 아오자이를 맞추면 배달도 해줍니다.", mapId: "han-market", geo: { x: 210, y: 190 }, googleUrl: "https://maps.google.com/?q=Han+Market+Da+Nang" },
+          { time: "12:00", title: "점심: 냐벱 (Nha Bep)", description: "한시장 근처의 깔끔하고 에어컨이 시원하게 나오는 베트남 가정식 맛집. 쌀국수, 반세오, 파인애플 볶음밥 등 메뉴가 다양합니다.", kidsTip: "파인애플 통째로 나오는 볶음밥은 아이들에게 인기 만점입니다. 에어컨이 빵빵하고 캐리어도 보관해줘요.", mapId: "nha-bep", geo: { x: 215, y: 195 }, googleUrl: "https://maps.google.com/?q=Nha+Bep+Da+Nang" },
+          { time: "13:30", title: "핑크 성당 (Da Nang Cathedral)", description: "동화 속에 나올 법한 파스텔 핑크빛 외관의 천주교 성당입니다. 가족사진 명소입니다.", kidsTip: "성당 앞에서 딸아이와 아내분의 사진을 남겨주세요. 15분 정도면 사진 촬영과 관람이 충분합니다.", mapId: "cathedral", geo: { x: 210, y: 205 }, googleUrl: "https://maps.google.com/?q=Da+Nang+Cathedral" },
+          { time: "15:00", title: "호텔 체크인 & 미케 비치 휴양", description: "미케비치 근처 호텔에 체크인하고 여유롭게 휴식을 취한 후, 모래놀이와 해변 산책을 즐깁니다.", kidsTip: "미케비치의 모래는 부드러워서 아이들이 모래놀이하기 좋습니다. 작은 모래놀이 장난감을 챙겨가면 유용해요.", mapId: "my-khe", geo: { x: 250, y: 215 }, googleUrl: "https://maps.google.com/?q=My+Khe+Beach" },
+          { time: "18:00", title: "저녁: 목 해산물 식당 (Moc Seafood)", description: "한국인 입맛에 딱 맞춘 소스와 싱싱한 해산물 맛집. 크레이피시, 버터갈릭새우, 모닝글로리가 필수입니다.", kidsTip: "직원들이 새우 껍질을 다 까주기 때문에 아빠 엄마도 편하게 식사합니다. 반드시 에어컨 실내석으로 사전 예약하세요!", mapId: "moc-seafood", geo: { x: 245, y: 225 }, googleUrl: "https://maps.google.com/?q=Moc+Seafood+Da+Nang" },
+          { time: "20:00", title: "콩카페 (Cong Caphe) 코코넛 커피", description: "베트남의 대표 카페 브랜드. 달콤하고 시원한 코코넛 스무디 커피로 하루의 피로를 날려버립니다.", kidsTip: "아이를 위해서는 초콜릿 스무디나 망고 스무디를 시켜주면 정말 맛있게 잘 먹습니다.", mapId: "cong-caphe", geo: { x: 205, y: 185 }, googleUrl: "https://maps.google.com/?q=Cong+Caphe+Da+Nang" }
+        ]
       },
       {
-        time: "12:00",
-        title: "점심: 냐벱 (Nha Bep)",
-        description: "한시장 근처의 깔끔하고 에어컨이 시원하게 나오는 베트남 가정식 맛집. 쌀국수, 반세오, 파인애플 볶음밥 등 호불호 없는 메뉴가 가득합니다.",
-        kidsTip: "파인애플 통째로 나오는 파인애플 볶음밥은 아이들에게 인기 만점입니다. 에어컨이 빵빵하고 캐리어도 보관해줘서 첫 목적지로 완벽해요.",
-        mapId: "nha-bep",
-        geo: { x: 215, y: 195 },
-        googleUrl: "https://maps.google.com/?q=Nha+Bep+Da+Nang"
+        day: 2,
+        theme: "동화 속 구름 위의 세상, 바나힐 썬월드",
+        intro: "해발 1,487m 정상에 위치한 유럽풍 테마파크 바나힐에서 종일 시원한 공기를 마시며 신나게 즐기는 하루입니다.",
+        items: [
+          { time: "08:30", title: "바나힐 출발", description: "다낭 시내에서 바나힐까지는 약 45분 정도 소요됩니다. 그랩 택시를 타면 편합니다.", kidsTip: "고도가 높아 기온이 시원하거나 바람이 불면 쌀쌀할 수 있으므로, 아이를 위한 가벼운 바람막이를 꼭 가방에 챙겨가세요.", mapId: "ba-na-hills", geo: { x: 50, y: 150 }, googleUrl: "https://maps.google.com/?q=Sun+World+Ba+Na+Hills" },
+          { time: "09:30", title: "세계 최장 케이블카 & 골든 브릿지", description: "20분간 산 정상을 향해 날아가는 케이블카를 타고 거대한 두 손이 황금 다리를 받치고 있는 '골든 브릿지'에 도착합니다.", kidsTip: "아이에게는 공중에 떠서 구름 위로 올라가는 케이블카 자체가 스릴 넘치는 최고의 어트랙션이 됩니다.", mapId: "golden-bridge", geo: { x: 45, y: 155 }, googleUrl: "https://maps.google.com/?q=Golden+Bridge+Ba+Na+Hills" },
+          { time: "11:30", title: "점심: 프렌치 빌리지 구역", description: "바나힐 정상에 위치한 프랑스 고성 테마 구역에서 자유롭게 점심을 먹습니다. 뷔페 레스토랑 및 다양한 푸드코트가 있습니다.", kidsTip: "야외 광장에서 길거리 꼬치구이나 소시지, 생과일 주스 같은 간식을 골라 먹는 재미도 쏠쏠합니다.", mapId: "french-village", geo: { x: 55, y: 145 }, googleUrl: "https://maps.google.com/?q=French+Village+Ba+Na+Hills" },
+          { time: "13:00", title: "판타지 파크 (Fantasy Park)", description: "지하에 마련된 거대한 실내 놀이공원. 대부분의 게임기와 어트랙션을 무료로 무제한 이용할 수 있습니다.", kidsTip: "날씨가 덥거나 비가 와도 완벽하게 실내에서 놀 수 있어 초등학교 저학년 아이가 가장 신나하는 필수 구역입니다.", mapId: "fantasy-park", geo: { x: 50, y: 140 }, googleUrl: "https://maps.google.com/?q=Fantasy+Park+Ba+Na+Hills" },
+          { time: "16:30", title: "시내 복귀 및 롯데마트 쇼핑", description: "다낭 시내 중심의 롯데마트로 이동하여 동남아 과일, 커피, 아치카페, 기념품 등을 쾌적하게 쇼핑합니다.", kidsTip: "마트 내부가 넓고 한식 코너도 잘 되어 있습니다. 저녁을 마트 식당가에서 떡볶이나 김밥으로 편하게 해결하시는 것도 좋아요.", mapId: "lotte-mart", geo: { x: 195, y: 245 }, googleUrl: "https://maps.google.com/?q=Lotte+Mart+Da+Nang" },
+          { time: "19:30", title: "가족 전신 스파 & 마사지", description: "다낭의 가성비 넘치는 고급 스파에서 마사지를 받으며 바나힐에서 쌓인 피로를 완벽하게 해소합니다.", kidsTip: "아이들을 위한 부드러운 '성장판 자극 키즈 마사지' 메뉴가 많습니다. 세 가족이 한 방에서 도란도란 받으실 수 있어요.", mapId: "spa", geo: { x: 220, y: 220 }, googleUrl: "https://maps.google.com/?q=Spas+in+Da+Nang" }
+        ]
       },
       {
-        time: "13:30",
-        title: "핑크 성당 (Da Nang Cathedral)",
-        description: "동화 속에 나올 법한 파스텔 핑크빛 외관의 천주교 성당입니다. 가족사진 명소로 줄 서서 사진을 찍는 곳입니다.",
-        kidsTip: "성당 앞에서 딸아이와 아내분의 인생샷을 남겨주세요. 15분 정도면 사진 촬영과 관람이 충분히 끝납니다.",
-        mapId: "cathedral",
-        geo: { x: 210, y: 205 },
-        googleUrl: "https://maps.google.com/?q=Da+Nang+Cathedral"
-      },
-      {
-        time: "15:00",
-        title: "호텔 체크인 & 미케 비치 휴양",
-        description: "미케비치 근처 호텔(추천: 하얏트 리젠시 등)에 체크인하고 여유롭게 휴식을 취한 후, 모래놀이와 해변 산책을 즐깁니다.",
-        kidsTip: "미케비치의 모래는 밀가루처럼 부드러워서 아이들이 모래놀이하기 정말 좋습니다. 한국에서 미리 작은 모래놀이 장난감을 가져가시면 유용합니다.",
-        mapId: "my-khe",
-        geo: { x: 250, y: 215 },
-        googleUrl: "https://maps.google.com/?q=My+Khe+Beach"
-      },
-      {
-        time: "18:00",
-        title: "저녁: 목 해산물 식당 (Moc Seafood)",
-        description: "한국인 입맛에 딱 맞춘 소스와 싱싱한 해산물로 가득한 맛집. 크레이피시(랍스터), 버터갈릭새우, 모닝글로리가 필수 메뉴입니다.",
-        kidsTip: "직원들이 새우 껍질을 다 까주기 때문에 아빠 엄마도 편안하게 식사할 수 있습니다. 야외석은 더우니 반드시 에어컨이 나오는 실내석으로 사전 예약하세요!",
-        mapId: "moc-seafood",
-        geo: { x: 245, y: 225 },
-        googleUrl: "https://maps.google.com/?q=Moc+Seafood+Da+Nang"
-      },
-      {
-        time: "20:00",
-        title: "콩카페 (Cong Caphe) 코코넛 커피",
-        description: "베트남의 대표 카페 브랜드. 달콤하고 시원한 코코넛 스무디 커피로 하루의 피로를 날려버립니다.",
-        kidsTip: "아이를 위해서는 초콜릿 스무디나 망고 스무디를 시켜주면 정말 맛있게 잘 먹습니다.",
-        mapId: "cong-caphe",
-        geo: { x: 205, y: 185 },
-        googleUrl: "https://maps.google.com/?q=Cong+Caphe+Da+Nang"
+        day: 3,
+        theme: "정글 모험 바구니배 & 황홀한 호이안 등불",
+        intro: "다낭과는 전혀 다른 매력을 지닌 과거로의 여행. 대자연 속 바구니배 체험과 세계문화유산 호이안 올드타운의 밤을 마주합니다.",
+        items: [
+          { time: "11:00", title: "체크아웃 후 호이안 이동", description: "체크아웃을 마치고 짐을 그랩에 실은 채, 남쪽 호이안 인근의 캄탄 코코넛 빌리지로 향합니다. (약 35분 소요)", kidsTip: "호이안으로 내려가는 길에 차량 기사님과 반나절 대절(기사님 대기 및 샌딩 포함) 협상을 해두면 편리합니다.", mapId: "coconut-village", geo: { x: 350, y: 410 }, googleUrl: "https://maps.google.com/?q=Cam+Thanh+Coconut+Village" },
+          { time: "12:00", title: "틴퉁 (바구니배) 정글 투어", description: "둥근 대나무 바구니배를 타고 코코넛 나무 숲 수로를 유람합니다. 사공들의 배 돌리기 묘기와 노래 쇼를 감상합니다.", kidsTip: "음악에 맞춰 춤을 추는 사공들을 보며 아이가 무척 신나합니다. 사공에게 줄 가벼운 팁(약 2만~5만 동)을 챙겨두세요.", mapId: "basket-boat", geo: { x: 355, y: 415 }, googleUrl: "https://maps.google.com/?q=Hoi+An+Basket+Boat+Tour" },
+          { time: "14:00", title: "호이안 올드타운 점심 & 카페", description: "유네스코 지정 세계문화유산인 고풍스러운 올드타운에 입장합니다. 호이안 전통 요리를 맛보고 전통 카페에 머뭅니다.", kidsTip: "전통 수동 인력거인 '씨클로(Cyclo)'를 타면 아이가 걷지 않아 힘들어하지 않고 아주 재미있어합니다.", mapId: "hoi-an-old", geo: { x: 310, y: 420 }, googleUrl: "https://maps.google.com/?q=Hoi+An+Ancient+Town" },
+          { time: "16:30", title: "올드타운 골목 산책 & 야경 마중", description: "알록달록한 전등들이 조화를 이루는 아기자기한 거리 골목을 걷습니다. 라탄백, 입체 카드 등을 구경합니다.", kidsTip: "노을이 지기 직전 노란 불빛이 하나둘 켜지는 타이밍이 골목길에서 사진이 가장 화사하게 잘 나옵니다.", mapId: "oldtown-walk", geo: { x: 315, y: 425 }, googleUrl: "https://maps.google.com/?q=Hoi+An+Ancient+Town" },
+          { time: "18:30", title: "투본강 소원배 체험 (등불 띄우기)", description: "호이안 여행의 하이라이트. 나룻배를 타고 오색찬란한 수천 개의 종이 등불 소원초를 물에 띄우며 소원을 빕니다.", kidsTip: "딸아이가 긴 막대기로 소원초를 강물에 직접 내려놓는 순간은 오랫동안 기억에 남는 예쁜 추억이 됩니다.", mapId: "wish-boat", geo: { x: 305, y: 430 }, googleUrl: "https://maps.google.com/?q=Hoi+An+Lantern+Boat" },
+          { time: "19:30", title: "호이안 야시장 구경", description: "강 건너편 야시장에서 길거리 음식(바나나 로티)을 먹고 화려한 등불들을 배경으로 기념사진을 찍습니다.", kidsTip: "등불 상점 앞에서 사진을 찍을 때는 주인의 눈치가 보일 수 있으니, 가벼운 팁을 내거나 작은 등불 기념품을 사면 좋습니다.", mapId: "night-market", geo: { x: 300, y: 425 }, googleUrl: "https://maps.google.com/?q=Hoi+An+Night+Market" }
+        ]
       }
-    ]
-  },
-  {
-    day: 2,
-    theme: "동화 속 구름 위의 세상, 바나힐 썬월드",
-    intro: "해발 1,487m 정상에 위치한 유럽풍 테마파크 바나힐에서 종일 시원한 공기를 마시며 신나게 즐기는 하루입니다.",
-    items: [
-      {
-        time: "08:30",
-        title: "바나힐 출발 (그랩 택시 이용)",
-        description: "다낭 시내에서 바나힐까지는 약 45분 정도 소요됩니다. 아침 일찍 출발해야 사람이 적고 쾌적하게 탑승 가능합니다.",
-        kidsTip: "고도가 높아 기온이 시원하거나 바람이 불면 쌀쌀할 수 있으므로, 아이를 위한 가벼운 바람막이나 얇은 가디건을 꼭 가방에 챙겨가세요.",
-        mapId: "ba-na-hills",
-        geo: { x: 50, y: 150 },
-        googleUrl: "https://maps.google.com/?q=Sun+World+Ba+Na+Hills"
-      },
-      {
-        time: "09:30",
-        title: "세계 최장 케이블카 탑승 & 골든 브릿지",
-        description: "20분간 산 정상을 향해 날아가는 케이블카를 타고 거대한 두 손이 황금 다리를 받치고 있는 '골든 브릿지'에 도착합니다.",
-        kidsTip: "아이에게는 공중에 떠서 구름 위로 올라가는 케이블카 자체가 스릴 넘치는 최고의 어트랙션이 됩니다. 창밖 풍경을 보며 신기해할 거예요.",
-        mapId: "golden-bridge",
-        geo: { x: 45, y: 155 },
-        googleUrl: "https://maps.google.com/?q=Golden+Bridge+Ba+Na+Hills"
-      },
-      {
-        time: "11:30",
-        title: "점심: 프렌치 빌리지 뷔페 또는 레스토랑",
-        description: "바나힐 정상에 위치한 프랑스 고성 테마 구역에서 자유롭게 점심을 먹습니다. 다양한 푸드코트와 고품격 뷔페 레스토랑들이 운영 중입니다.",
-        kidsTip: "야외 광장에서 길거리 꼬치구이나 소시지, 생과일 주스 같은 간식을 골라 먹는 재미도 쏠쏠합니다.",
-        mapId: "french-village",
-        geo: { x: 55, y: 145 },
-        googleUrl: "https://maps.google.com/?q=French+Village+Ba+Na+Hills"
-      },
-      {
-        time: "13:00",
-        title: "판타지 파크 (Fantasy Park)",
-        description: "지하에 마련된 거대한 실내 놀이공원. 대부분의 게임기와 범퍼카, 3D 영상관 등을 무료로 무제한 이용할 수 있습니다.",
-        kidsTip: "날씨가 덥거나 갑자기 비가 와도 완벽하게 실내에서 놀 수 있어 초등학교 저학년 아이가 가장 신나하는 필수 구역입니다.",
-        mapId: "fantasy-park",
-        geo: { x: 50, y: 140 },
-        googleUrl: "https://maps.google.com/?q=Fantasy+Park+Ba+Na+Hills"
-      },
-      {
-        time: "16:30",
-        title: "시내 복귀 및 롯데마트 다낭점 쇼핑",
-        description: "케이블카를 타고 하산 후, 다낭 시내 중심의 롯데마트로 이동하여 동남아 과일, 커피, 아치카페, 기념품 등을 쾌적하게 쇼핑합니다.",
-        kidsTip: "마트 내부가 넓고 한식 코너도 아주 잘 되어 있습니다. 저녁을 마트 식당가에서 편하게 한식(떡볶이, 김밥 등)으로 해결하시는 것도 지친 아이의 에너지를 채우는 좋은 방법입니다.",
-        mapId: "lotte-mart",
-        geo: { x: 195, y: 245 },
-        googleUrl: "https://maps.google.com/?q=Lotte+Mart+Da+Nang"
-      },
-      {
-        time: "19:30",
-        title: "가족 전신 스파 & 마사지",
-        description: "다낭의 가성비 넘치는 고급 스파에서 전신 마사지를 받으며 바나힐에서 쌓인 피로를 완벽하게 해소합니다.",
-        kidsTip: "성장기 아이들을 위한 부드러운 오일 기반의 '성장판 자극 키즈 마사지' 메뉴가 구비된 샵이 많습니다. 세 가족이 한 방에서 도란도란 받으실 수 있어요.",
-        mapId: "spa",
-        geo: { x: 220, y: 220 },
-        googleUrl: "https://maps.google.com/?q=Spas+in+Da+Nang"
-      }
-    ]
-  },
-  {
-    day: 3,
-    theme: "정글 모험 바구니배 & 황홀한 호이안 등불",
-    intro: "다낭과는 전혀 다른 매력을 지닌 100년 전 과거로의 여행. 대자연 속 바구니배 체험과 세계문화유산 호이안 올드타운의 밤을 마주합니다.",
-    items: [
-      {
-        time: "11:00",
-        title: "체크아웃 후 호이안 코코넛 숲으로 이동",
-        description: "체크아웃을 마치고 짐을 그랩에 실은 채, 남쪽 호이안 인근의 캄탄 코코넛 빌리지로 향합니다. (약 35분 소요)",
-        kidsTip: "호이안으로 내려가는 길에 차량 기사님과 반나절 대절(기사님 대기 및 샌딩 포함) 협상을 해두면 짐 보관 걱정 없이 편하게 여행할 수 있습니다.",
-        mapId: "coconut-village",
-        geo: { x: 350, y: 410 },
-        googleUrl: "https://maps.google.com/?q=Cam+Thanh+Coconut+Village"
-      },
-      {
-        time: "12:00",
-        title: "틴퉁 (바구니배) 정글 투어",
-        description: "둥근 대나무 바구니배를 타고 코코넛 나무 숲 우림 수로를 유람합니다. 사공들의 배 돌리기 묘기와 흥겨운 노래 쇼를 직관합니다.",
-        kidsTip: "한국 트로트와 '강남스타일'에 맞춰 현란하게 춤을 추는 사공들을 보며 딸아이가 박수 치고 무척 좋아할 거예요. 춤을 더 격렬하게 보여주는 사공에게 줄 가벼운 팁(약 2만~5만 동)을 주머니에 미리 챙겨두세요.",
-        mapId: "basket-boat",
-        geo: { x: 355, y: 415 },
-        googleUrl: "https://maps.google.com/?q=Hoi+An+Basket+Boat+Tour"
-      },
-      {
-        time: "14:00",
-        title: "호이안 올드타운 점심 & 카페 투어",
-        description: "유네스코 지정 세계문화유산인 고풍스러운 올드타운에 입장합니다. 맛있는 호이안식 전통 면요리(까오라우, 완탄)를 맛보고 분위기 좋은 베트남 전통 카페에 머뭅니다.",
-        kidsTip: "베트남 특유의 수동 인력거인 '씨클로(Cyclo)'를 타고 동네를 한 바퀴 돌면 아이가 걷지 않아 힘들어하지 않고 대접받는 왕자/공주가 된 기분을 만끽합니다.",
-        mapId: "hoi-an-old",
-        geo: { x: 310, y: 420 },
-        googleUrl: "https://maps.google.com/?q=Hoi+An+Ancient+Town"
-      },
-      {
-        time: "16:30",
-        title: "올드타운 골목 산책 & 기념품 샵",
-        description: "오래된 황토색 벽들과 알록달록한 전등들이 조화를 이루는 아기자기한 거리 골목을 걷습니다. 라탄백, 귀여운 입체 가죽 카드 등을 구경합니다.",
-        kidsTip: "낮과 밤의 분위기가 완벽하게 달라집니다. 노을이 지기 직전 노란 불빛이 하나둘 켜지는 이 타이밍이 골목길에서 사진이 가장 화사하게 잘 나옵니다.",
-        mapId: "oldtown-walk",
-        geo: { x: 315, y: 425 },
-        googleUrl: "https://maps.google.com/?q=Hoi+An+Ancient+Town"
-      },
-      {
-        time: "18:30",
-        title: "투본강 소원배 탑승 (등불 띄우기)",
-        description: "호이안 여행의 하이라이트. 어둠이 내려앉은 투본강에서 나룻배를 타고 오색찬란한 수천 개의 종이 등불 소원초를 물에 띄우며 소원을 빕니다.",
-        kidsTip: "“우리 가족 건강하고 행복하게 해주세요!”하며 딸아이가 작은 막대기로 소원초를 강물에 직접 내려놓는 순간은 오랫동안 잊지 못할 예쁜 일기장 소재가 됩니다.",
-        mapId: "wish-boat",
-        geo: { x: 305, y: 430 },
-        googleUrl: "https://maps.google.com/?q=Hoi+An+Lantern+Boat"
-      },
-      {
-        time: "19:30",
-        title: "호이안 야시장 (Night Market)",
-        description: "강 건너편 야시장에서 길거리 음식(바나나 로티, 코코넛 빵)을 먹고 화려한 원색 등불들을 배경으로 기념사진을 찍습니다.",
-        kidsTip: "등불 상점 앞에서 사진을 찍을 때는 주인의 눈치가 보일 수 있으니, 아주 가벼운 돈(약 1만 동~2만 동)을 내거나 예쁜 소형 전등 기념품을 하나 사는 에티켓을 발휘하면 환영받으며 인생 사진을 건질 수 있습니다.",
-        mapId: "night-market",
-        geo: { x: 300, y: 425 },
-        googleUrl: "https://maps.google.com/?q=Hoi+An+Night+Market"
-      }
-    ]
-  }
-];
+    ];
 
-// 예시 베트남어 단어 공부방 데이터
-const studyPhrases = [
-  { text: "안녕하세요", vietnamese: "Xin chào", pronunciation: "씬 짜오", translation: "Hello", emotion: "cheerful" },
-  { text: "감사합니다", vietnamese: "Cảm ơn", pronunciation: "깜 언", translation: "Thank you", emotion: "warm" },
-  { text: "안 맵게 해주세요", vietnamese: "Không cay", pronunciation: "콤 까이", translation: "Not spicy", emotion: "polite" },
-  { text: "얼마인가요?", vietnamese: "Bao nhiêu tiền?", pronunciation: "바오 니에우 띠엔?", translation: "How much is it?", emotion: "inquisitive" },
-  { text: "정말 맛있어요!", vietnamese: "Ngon lắm!", pronunciation: "응온 람!", translation: "Very delicious!", emotion: "excited" }
-];
+    const studyPhrases = [
+      { text: "안녕하세요", vietnamese: "Xin chào", pronunciation: "씬 짜오" },
+      { text: "감사합니다", vietnamese: "Cảm ơn", pronunciation: "깜 언" },
+      { text: "안 맵게 해주세요", vietnamese: "Không cay", pronunciation: "콤 까이" },
+      { text: "얼마인가요?", vietnamese: "Bao nhiêu tiền?", pronunciation: "바오 니에우 띠엔?" },
+      { text: "정말 맛있어요!", vietnamese: "Ngon lắm!", pronunciation: "응온 람!" }
+    ];
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState('itinerary'); // 'itinerary', 'map', 'aiAgent', 'checklist', 'calculator'
-  const [selectedDay, setSelectedDay] = useState(1);
-  const [hoveredPlace, setHoveredPlace] = useState(null);
-  const [vndInput, setVndInput] = useState('');
-  const [krwOutput, setKrwOutput] = useState(0);
+    function App() {
+      const [activeTab, setActiveTab] = useState('itinerary'); 
+      const [selectedDay, setSelectedDay] = useState(1);
+      const [vndInput, setVndInput] = useState('');
+      const [krwOutput, setKrwOutput] = useState(0);
 
-  // Gemini API 설정
-  const apiKey = ""; // API key is injected at runtime
+      // AI 관련 상태
+      const [chatInput, setChatInput] = useState('');
+      const [chatMessages, setChatMessages] = useState([
+        { role: 'assistant', text: "안녕하세요 아버님! 만 7세 공주님, 그리고 아내분과 함께하는 다낭·호이안 가족 여행 가이드 '제니'입니다. ✨ 현지 맛집 메뉴 추천이나 돌발 상황 대처법 등 궁금한 것은 편하게 입력해 주세요!" }
+      ]);
+      const [isAiLoading, setIsAiLoading] = useState(false);
+      const [aiError, setAiError] = useState('');
+      const chatEndRef = useRef(null);
 
-  // AI 가이드 제니 관련 상태
-  const [chatInput, setChatInput] = useState('');
-  const [chatMessages, setChatMessages] = useState([
-    { role: 'assistant', text: "안녕하세요 아버님! 만 7세 공주님, 그리고 아내분과 함께하는 다낭·호이안 가족 여행 가이드 '제니'입니다. ✨ 여행 중 맛집 아기 메뉴 추천, 비상 상황 꿀팁 등 무엇이든 물어보세요!" }
-  ]);
-  const [isAiLoading, setIsAiLoading] = useState(false);
-  const [aiError, setAiError] = useState('');
-  const chatEndRef = useRef(null);
+      // TTS 상태
+      const [playingId, setPlayingId] = useState(null);
+      const [customPhrase, setCustomPhrase] = useState('');
+      const [isTtsLoading, setIsTtsLoading] = useState(false);
 
-  // TTS 오디오 관련 상태
-  const [playingId, setPlayingId] = useState(null);
-  const [customPhrase, setCustomPhrase] = useState('');
-  const [isTtsLoading, setIsAiTtsLoading] = useState(false);
+      // 체크리스트 상태
+      const [todoList, setTodoList] = useState([
+        { id: 1, category: '준비물', text: '가족 전원 여권 유효기간 6개월 확인', checked: false },
+        { id: 2, category: '준비물', text: '스마트폰 그랩(Grab) 앱 설치 및 신용카드 연동', checked: false },
+        { id: 3, category: '준비물', text: '필터 샤워기 및 선크림 필수 지참', checked: false },
+        { id: 4, category: '준비물', text: '바나힐용 아이 바람막이 가디건 지참', checked: false },
+        { id: 5, category: '미션', text: 'Day 1: 한시장에서 딸아이 공주 아오자이 사 입히기 👗', checked: false },
+        { id: 6, category: '미션', text: 'Day 2: 바나힐 케이블카에서 구름 구경하기 ☁️', checked: false },
+        { id: 7, category: '미션', text: 'Day 3: 코코넛배 사공 스핀 쇼 구경하기 Canoe', checked: false },
+        { id: 8, category: '미션', text: 'Day 3: 호이안 소원배 타고 소원초 띄우기 🕯️', checked: false },
+      ]);
 
-  // 체크리스트 상태
-  const [todoList, setTodoList] = useState([
-    { id: 1, category: '준비물', text: '가족 전원 여권 (만료일 6개월 이상 남았는지 꼭 확인!)', checked: false },
-    { id: 2, category: '준비물', text: '스마트폰에 그랩(Grab) 앱 깔고 한국 신용카드 미리 자동 등록하기', checked: false },
-    { id: 3, category: '준비물', text: '1만 원 이하 소액 동 결제용 샤워필터 및 선크림 필수 지참', checked: false },
-    { id: 4, category: '준비물', text: '아이용 가벼운 가디건 또는 바람막이 (바나힐이나 에어컨 빵빵한 실내 대비)', checked: false },
-    { id: 5, category: '미션', text: 'Day 1: 한시장에서 딸아이의 깜찍한 공주 아오자이 사 입히기 👗', checked: false },
-    { id: 6, category: '미션', text: 'Day 2: 바나힐 케이블카에서 창밖으로 흐르는 구름 구경하기 ☁️', checked: false },
-    { id: 7, category: '미션', text: 'Day 3: 코코넛배 사공의 화려한 스핀 쇼 보며 팁 흔들기 🛶', checked: false },
-    { id: 8, category: '미션', text: 'Day 3: 호이안 소원배 타고 등불 띄우며 소원 외치기 🕯️', checked: false },
-  ]);
+      // 일자별 아이템 정렬 기능구현 (ReferenceError 수정 지점)
+      const getDayItems = () => {
+        const dayData = itineraryData.find(d => d.day === selectedDay);
+        return dayData ? dayData.items : [];
+      };
 
-  // 스크롤 동기화
-  useEffect(() => {
-    if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [chatMessages, isAiLoading]);
-
-  // Exponential Backoff Fetch 함수
-  const fetchWithRetry = async (url, options, retries = 5, delay = 1000) => {
-    try {
-      const response = await fetch(url, options);
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      return await response.json();
-    } catch (error) {
-      if (retries <= 1) throw error;
-      // Exponential backoff delay
-      await new Promise(resolve => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
-    }
-  };
-
-  // AI 챗봇 호출 함수
-  const handleSendMessage = async (textToSend) => {
-    const query = textToSend || chatInput;
-    if (!query.trim()) return;
-
-    setAiError('');
-    setIsAiLoading(true);
-    setChatMessages(prev => [...prev, { role: 'user', text: query }]);
-    if (!textToSend) setChatInput('');
-
-    const systemPrompt = `너는 다낭/호이안 가족 여행 전문 인공지능 비서이자 가이드인 '제니'야. 사용자는 초등학교 1학년(만 7세) 딸아이, 그리고 아내와 함께 여행 중인 한국인 아빠야. 모든 답변은 상냥하고 친절하게 하며, 아이 동반 가족에게 최적화된 동선, 대처법, 맛집 아기 메뉴 추천, 주의사항 등을 상세히 설명해줘. 가능한 이모티콘을 활용하여 가독성 좋고 따뜻한 한글로 답해줘.`;
-
-    try {
-      const response = await fetchWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: query }] }],
-            systemInstruction: { parts: [{ text: systemPrompt }] }
-          })
+      useEffect(() => {
+        if (chatEndRef.current) {
+          chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
         }
-      );
+      }, [chatMessages, isAiLoading]);
 
-      const aiResponse = response.candidates?.[0]?.content?.parts?.[0]?.text || "죄송해요, 답변을 생성하지 못했어요. 다시 한 번 말씀해 주시겠어요?";
-      setChatMessages(prev => [...prev, { role: 'assistant', text: aiResponse }]);
-    } catch (err) {
-      console.error(err);
-      setAiError('Gemini API 연동 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-    } finally {
-      setIsAiLoading(false);
-    }
-  };
+      // Exponential Backoff 연동 네트워크 패치
+      const fetchWithRetry = async (url, options, retries = 4, delay = 1000) => {
+        try {
+          const response = await fetch(url, options);
+          if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+          return await response.json();
+        } catch (error) {
+          if (retries <= 1) throw error;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          return fetchWithRetry(url, options, retries - 1, delay * 2);
+        }
+      };
 
-  // PCM 16-bit to WAV 변환 헬퍼 (Gemini TTS 출력 가공용)
-  const pcmToWav = (pcmBytes, sampleRate = 24000) => {
-    const buffer = new ArrayBuffer(44 + pcmBytes.length);
-    const view = new DataView(buffer);
-    
-    const writeString = (view, offset, string) => {
-      for (let i = 0; i < string.length; i++) {
-        view.setUint8(offset + i, string.charCodeAt(i));
-      }
-    };
+      // ✨ 제니 AI 메세지 발송
+      const handleSendMessage = async (textToSend) => {
+        const query = textToSend || chatInput;
+        if (!query.trim()) return;
 
-    writeString(view, 0, 'RIFF');
-    view.setUint32(4, 36 + pcmBytes.length, true);
-    writeString(view, 8, 'WAVE');
-    writeString(view, 12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true); // Linear PCM
-    view.setUint16(22, 1, true); // Mono
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true); // Byte rate (SampleRate * 2 bytes/sample)
-    view.setUint16(32, 2, true); // Block align
-    view.setUint16(34, 16, true); // 16-bit
-    writeString(view, 36, 'data');
-    view.setUint32(40, pcmBytes.length, true);
+        setAiError('');
+        setIsAiLoading(true);
+        setChatMessages(prev => [...prev, { role: 'user', text: query }]);
+        if (!textToSend) setChatInput('');
 
-    for (let i = 0; i < pcmBytes.length; i++) {
-      view.setUint8(44 + i, pcmBytes[i]);
-    }
-    return buffer;
-  };
+        const systemPrompt = "너는 다낭/호이안 가족 여행 전문 AI 가이드 '제니'야. 사용자는 초등학교 1학년(만 7세) 딸아이, 아내와 함께 여행 중인 아빠야. 모든 답변은 상냥하고 친절하게 하며, 아이 동반 가족에게 유용한 팁을 담아 친근한 한국어로 답변해줘. 이모티콘도 듬뿍 섞어줘.";
 
-  // Gemini TTS 재생 함수
-  const playTtsSpeech = async (phrase, id) => {
-    setPlayingId(id);
-    setAiError('');
-    if (id === 'custom') setIsAiTtsLoading(true);
-
-    try {
-      const promptText = `Say cheerfully in Vietnamese: "${phrase}"`;
-      const response = await fetchWithRetry(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: {
-              responseModalities: ["AUDIO"],
-              speechConfig: {
-                voiceConfig: {
-                  prebuiltVoiceConfig: {
-                    voiceName: "Kore" // Energetic/friendly voice
-                  }
-                }
-              }
+        try {
+          const data = await fetchWithRetry(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+              })
             }
-          })
+          );
+
+          const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || "잠시 통신이 원활하지 않아요. 다시 시도해 주시겠어요?";
+          setChatMessages(prev => [...prev, { role: 'assistant', text: aiResponse }]);
+        } catch (err) {
+          console.error(err);
+          setAiError('제미나이 AI 서버 연결에 실패했습니다. API 키 입력을 확인해 주세요.');
+        } finally {
+          setIsAiLoading(false);
         }
-      );
+      };
 
-      const base64Audio = response.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-      if (!base64Audio) throw new Error("No audio returned");
+      // WAV 변환 헬퍼 (Gemini 오디오 가공용)
+      const pcmToWav = (pcmBytes, sampleRate = 24000) => {
+        const buffer = new ArrayBuffer(44 + pcmBytes.length);
+        const view = new DataView(buffer);
+        const writeString = (v, offset, str) => {
+          for (let i = 0; i < str.length; i++) v.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeString(view, 0, 'RIFF');
+        view.setUint32(4, 36 + pcmBytes.length, true);
+        writeString(view, 8, 'WAVE');
+        writeString(view, 12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeString(view, 36, 'data');
+        view.setUint32(40, pcmBytes.length, true);
+        for (let i = 0; i < pcmBytes.length; i++) view.setUint8(44 + i, pcmBytes[i]);
+        return buffer;
+      };
 
-      const binaryString = atob(base64Audio);
-      const pcmBytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        pcmBytes[i] = binaryString.charCodeAt(i);
-      }
+      // ✨ 제미나이 원어민 음성 재생 (TTS)
+      const playTtsSpeech = async (phrase, id) => {
+        setPlayingId(id);
+        setAiError('');
+        if (id === 'custom') setIsTtsLoading(true);
 
-      const wavBuffer = pcmToWav(pcmBytes, 24000);
-      const blob = new Blob([wavBuffer], { type: 'audio/wav' });
-      const audioUrl = URL.createObjectURL(blob);
-      const audio = new Audio(audioUrl);
-      
-      audio.onended = () => setPlayingId(null);
-      await audio.play();
-    } catch (err) {
-      console.error(err);
-      setAiError('오디오 발음 재생 중 오류가 발생했습니다.');
-      setPlayingId(null);
-    } finally {
-      setIsAiTtsLoading(false);
-    }
-  };
+        try {
+          const promptText = `Say cheerfully in Vietnamese: "${phrase}"`;
+          const data = await fetchWithRetry(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+                }
+              })
+            }
+          );
 
-  const handleCustomPhraseTts = () => {
-    if (!customPhrase.trim()) return;
-    playTtsSpeech(customPhrase, 'custom');
-  };
+          const base64Audio = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+          if (!base64Audio) throw new Error("Audio data not found");
 
-  // 환율 계산 함수 (2026 베트남 동-원 간편법: 뒤에 0 하나 빼고 나누기 2)
-  const handleVndChange = (val) => {
-    const rawVal = val.replace(/,/g, '');
-    if (!isNaN(rawVal)) {
-      setVndInput(val);
-      const parsed = parseFloat(rawVal) || 0;
-      const krw = Math.round((parsed / 20));
-      setKrwOutput(krw);
-    } else if (val === '') {
-      setVndInput('');
-      setKrwOutput(0);
-    }
-  };
+          const binaryString = atob(base64Audio);
+          const pcmBytes = new Uint8Array(binaryString.length);
+          for (let i = 0; i < binaryString.length; i++) pcmBytes[i] = binaryString.charCodeAt(i);
 
-  const toggleTodo = (id) => {
-    setTodoList(todoList.map(item => item.id === id ? { ...item, checked: !item.checked } : item));
-  };
+          const wavBuffer = pcmToWav(pcmBytes, 24000);
+          const blob = new Blob([wavBuffer], { type: 'audio/wav' });
+          const audioUrl = URL.createObjectURL(blob);
+          const audio = new Audio(audioUrl);
+          
+          audio.onended = () => setPlayingId(null);
+          await audio.play();
+        } catch (err) {
+          console.error(err);
+          setAiError('오디오 생성 실패. 올바른 API 키가 연동되었는지 확인하세요.');
+          setPlayingId(null);
+        } finally {
+          setIsTtsLoading(false);
+        }
+      };
 
-  const getDayItems = () => itineraryData.find(d => d.day === selectedDay).items;
+      const handleVndChange = (val) => {
+        const rawVal = val.replace(/,/g, '');
+        if (!isNaN(rawVal)) {
+          setVndInput(val);
+          setKrwOutput(Math.round((parseFloat(rawVal) || 0) / 20));
+        } else if (val === '') {
+          setVndInput('');
+          setKrwOutput(0);
+        }
+      };
 
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col max-w-md mx-auto shadow-2xl relative border-x border-slate-200">
-      
-      {/* 고정 상단 헤더 */}
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-teal-600 to-emerald-600 text-white p-4 shadow-md rounded-b-2xl">
-        <div className="flex justify-between items-center">
-          <div>
-            <span className="bg-teal-500 text-teal-100 text-xs px-2.5 py-0.5 rounded-full font-bold">
-              👨‍👩‍👧 3인 가족 맞춤형
-            </span>
-            <h1 className="text-xl font-extrabold tracking-tight mt-1">다낭·호이안 3일 여행 가이드</h1>
-            <p className="text-xs text-teal-100 mt-0.5">초1 딸 & 아내와 함께하는 오감만족 코스</p>
-          </div>
-          <div className="bg-white/10 p-2 rounded-xl text-center backdrop-blur-sm min-w-[70px]">
-            <p className="text-[10px] text-teal-200 uppercase font-semibold">Today Temp</p>
-            <p className="text-lg font-bold">28°C ~ 32°C</p>
-          </div>
-        </div>
-      </header>
+      const toggleTodo = (id) => {
+        setTodoList(todoList.map(t => t.id === id ? { ...t, checked: !t.checked } : t));
+      };
 
-      {/* 메인 뷰포트 영역 */}
-      <main className="flex-1 overflow-y-auto pb-28 p-4">
-        
-        {/* 네비게이션 탭 버튼 (스크롤 가능형) */}
-        <div className="flex bg-slate-200/60 p-1 rounded-2xl mb-4 gap-1 overflow-x-auto scrollbar-none sticky top-0 bg-slate-50/90 backdrop-blur-sm z-30">
-          <button 
-            onClick={() => setActiveTab('itinerary')}
-            className={`flex-none px-4 py-2.5 text-center text-xs font-bold rounded-xl transition-all duration-200 ${activeTab === 'itinerary' ? 'bg-white text-teal-700 shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            🗓️ 코스 안내
-          </button>
-          <button 
-            onClick={() => setActiveTab('map')}
-            className={`flex-none px-4 py-2.5 text-center text-xs font-bold rounded-xl transition-all duration-200 ${activeTab === 'map' ? 'bg-white text-teal-700 shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            🗺️ 위치 지도
-          </button>
-          <button 
-            onClick={() => setActiveTab('aiAgent')}
-            className={`flex-none px-4 py-2.5 text-center text-xs font-bold rounded-xl transition-all duration-200 ${activeTab === 'aiAgent' ? 'bg-teal-600 text-white shadow-md' : 'text-teal-700 bg-teal-50 hover:bg-teal-100'}`}
-          >
-            ✨ AI 여행 비서
-          </button>
-          <button 
-            onClick={() => setActiveTab('checklist')}
-            className={`flex-none px-4 py-2.5 text-center text-xs font-bold rounded-xl transition-all duration-200 ${activeTab === 'checklist' ? 'bg-white text-teal-700 shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            ✅ 체크리스트
-          </button>
-          <button 
-            onClick={() => setActiveTab('calculator')}
-            className={`flex-none px-4 py-2.5 text-center text-xs font-bold rounded-xl transition-all duration-200 ${activeTab === 'calculator' ? 'bg-white text-teal-700 shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
-          >
-            🇻🇳 동 계산기
-          </button>
-        </div>
+      return (
+        <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col max-w-md mx-auto shadow-2xl relative border-x border-slate-200">
+          
+          {/* 헤더 */}
+          <header className="sticky top-0 z-40 bg-gradient-to-r from-teal-600 to-emerald-600 text-white p-4 shadow-md rounded-b-2xl">
+            <span className="bg-teal-500 text-teal-100 text-[10px] px-2.5 py-0.5 rounded-full font-bold">👨‍👩‍👧 3인 가족 모바일 모드</span>
+            <h1 className="text-xl font-extrabold tracking-tight mt-1">다낭·호이안 가족 여행</h1>
+          </header>
 
-        {/* 탭 1: 상세 코스 */}
-        {activeTab === 'itinerary' && (
-          <div>
-            {/* 일자 선택기 */}
-            <div className="flex justify-between items-center mb-4 gap-2">
-              {[1, 2, 3].map((d) => (
-                <button
-                  key={d}
-                  onClick={() => setSelectedDay(d)}
-                  className={`flex-1 py-3 px-2 rounded-xl border text-center transition-all ${selectedDay === d ? 'border-teal-500 bg-teal-50 text-teal-800 font-extrabold shadow-sm' : 'border-slate-200 bg-white text-slate-500 text-sm font-medium'}`}
-                >
-                  <p className="text-[10px] text-teal-600 font-bold block mb-0.5">DAY</p>
-                  <p className="text-base">{d}일 차</p>
-                </button>
-              ))}
+          {/* 컨텐츠 뷰 */}
+          <main className="flex-1 overflow-y-auto pb-28 p-4">
+            
+            {/* 상단 탭 메뉴 */}
+            <div className="flex bg-slate-200/60 p-1 rounded-2xl mb-4 gap-1 overflow-x-auto scrollbar-none">
+              <button onClick={() => setActiveTab('itinerary')} className={`flex-none px-4 py-2.5 text-xs font-bold rounded-xl ${activeTab === 'itinerary' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>🗓️ 코스 안내</button>
+              <button onClick={() => setActiveTab('map')} className={`flex-none px-4 py-2.5 text-xs font-bold rounded-xl ${activeTab === 'map' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>🗺️ 위치 지도</button>
+              <button onClick={() => setActiveTab('aiAgent')} className={`flex-none px-4 py-2.5 text-xs font-bold rounded-xl ${activeTab === 'aiAgent' ? 'bg-teal-600 text-white shadow-sm' : 'text-teal-700 bg-teal-50'}`}>✨ AI 여행 비서</button>
+              <button onClick={() => setActiveTab('checklist')} className={`flex-none px-4 py-2.5 text-xs font-bold rounded-xl ${activeTab === 'checklist' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>✅ 체크리스트</button>
+              <button onClick={() => setActiveTab('calculator')} className={`flex-none px-4 py-2.5 text-xs font-bold rounded-xl ${activeTab === 'calculator' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>🇻🇳 동 계산기</button>
             </div>
 
-            {/* 오늘의 테마 요약 박스 */}
-            <div className="bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100 rounded-2xl p-4 mb-5 shadow-sm">
-              <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Today's Theme</span>
-              <h3 className="text-base font-extrabold text-slate-800 mt-1.5">{itineraryData[selectedDay-1].theme}</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">{itineraryData[selectedDay-1].intro}</p>
-            </div>
-
-            {/* 타임라인 피드 */}
-            <div className="space-y-6 relative border-l-2 border-dashed border-teal-200 pl-4 ml-2">
-              {getDayItems().map((item, index) => (
-                <div 
-                  key={index} 
-                  className="relative group transition-all"
-                  onMouseEnter={() => setHoveredPlace(item.mapId)}
-                  onMouseLeave={() => setHoveredPlace(null)}
-                >
-                  {/* 타임라인 원형 마커 */}
-                  <div className="absolute -left-[25px] top-1.5 bg-teal-600 text-white w-5 h-5 rounded-full border-4 border-slate-50 flex items-center justify-center shadow-sm">
-                    <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                  </div>
-
-                  {/* 카드 컨테이너 */}
-                  <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition-all">
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-xs font-black text-teal-600 bg-teal-50 px-2.5 py-0.5 rounded-md">
-                        {item.time}
-                      </span>
-                      <a 
-                        href={item.googleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-md flex items-center gap-1 hover:bg-teal-50 hover:text-teal-700 transition-colors"
-                      >
-                        📍 구글지도 길찾기 ↗
-                      </a>
-                    </div>
-
-                    <h4 className="text-base font-extrabold text-slate-800">{item.title}</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.description}</p>
-
-                    {/* 아이&가족 꿀팁 강조 구역 */}
-                    <div className="mt-3 bg-amber-50/80 border-l-4 border-amber-400 p-2.5 rounded-r-lg">
-                      <p className="text-[10px] text-amber-700 font-extrabold flex items-center gap-1">
-                        <span>👧</span> 초1 딸 & 아내 취향저격 팁!
-                      </p>
-                      <p className="text-xs text-amber-900 mt-0.5 leading-relaxed">{item.kidsTip}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 탭 2: 인터랙티브 지도 */}
-        {activeTab === 'map' && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-3 shadow-sm border border-slate-100">
-              <p className="text-xs font-extrabold text-slate-800 mb-1">🗺️ 다낭·호이안 전체 여행 위치 관계도</p>
-              <p className="text-[10px] text-slate-500">서쪽 바나힐부터 동쪽 미케비치, 남쪽 호이안까지의 실제 동선 거리를 쉽게 축척화한 맞춤형 안내 지도입니다.</p>
-            </div>
-
-            {/* SVG 수동 지도 */}
-            <div className="relative w-full aspect-[4/5] bg-sky-50 rounded-2xl border border-sky-100 overflow-hidden shadow-inner">
-              <svg viewBox="0 0 400 500" className="w-full h-full">
-                <rect width="400" height="500" fill="#f0f7f9" />
-                <path d="M 0 500 C 150 450, 200 300, 310 0 L 0 0 Z" fill="#e2efe0" opacity="0.8" />
-                
-                <text x="320" y="80" fill="#90b1c5" fontSize="12" fontWeight="bold" letterSpacing="2">EAST SEA</text>
-                <text x="330" y="95" fill="#90b1c5" fontSize="10">(남중국해)</text>
-
-                <path d="M 120 0 Q 150 120, 250 180 T 320 380 T 330 500" fill="none" stroke="#d5e8d4" strokeWidth="8" />
-                <path d="M 120 0 Q 150 120, 250 180 T 320 380 T 330 500" fill="none" stroke="#90c0a0" strokeWidth="2" strokeDasharray="3,3" />
-
-                <path d="M 230 140 Q 280 120, 290 150 T 250 180" fill="#b0d5b0" />
-
-                {/* 각 일자별 경로 라인 */}
-                {selectedDay === 1 && (
-                  <path d="M 180 200 L 210 190 L 210 205 L 250 215 L 245 225 L 205 185" 
-                    fill="none" stroke="#0ea5e9" strokeWidth="3" strokeDasharray="6,4" strokeLinecap="round" />
-                )}
-                {selectedDay === 2 && (
-                  <path d="M 210 190 L 50 150 L 195 245 L 220 220" 
-                    fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="6,4" strokeLinecap="round" />
-                )}
-                {selectedDay === 3 && (
-                  <path d="M 250 215 L 350 410 L 310 420 L 300 425" 
-                    fill="none" stroke="#10b981" strokeWidth="3" strokeDasharray="6,4" strokeLinecap="round" />
-                )}
-
-                {/* 지도 핀 */}
-                <g className="cursor-pointer" onClick={() => { setActiveTab('itinerary'); setSelectedDay(2); }}>
-                  <circle cx="50" cy="150" r="10" fill="#f59e0b" className="animate-ping" opacity="0.3" />
-                  <circle cx="50" cy="150" r="6" fill="#f59e0b" stroke="#fff" strokeWidth="2" />
-                  <text x="60" y="145" fontSize="10" fontWeight="extrabold" fill="#78350f">⛰️ 바나힐</text>
-                  <text x="60" y="157" fontSize="8" fill="#92400e">(DAY 2 핵심)</text>
-                </g>
-
-                <g>
-                  <rect x="135" y="195" width="45" height="14" rx="3" fill="#64748b" opacity="0.8" />
-                  <text x="140" y="205" fontSize="8" fill="#fff" fontWeight="bold">✈️ 다낭공항</text>
-                  <circle cx="180" cy="200" r="4" fill="#64748b" />
-                </g>
-
-                <g className="cursor-pointer" onClick={() => { setActiveTab('itinerary'); setSelectedDay(1); }}>
-                  <circle cx="210" cy="190" r="10" fill="#0ea5e9" className="animate-ping" opacity="0.3" />
-                  <circle cx="210" cy="190" r="6" fill="#0ea5e9" stroke="#fff" strokeWidth="2" />
-                  <text x="220" y="185" fontSize="10" fontWeight="extrabold" fill="#0369a1">🛍️ 다낭 시내</text>
-                  <text x="220" y="195" fontSize="8" fill="#0284c7">(한시장·성당)</text>
-                </g>
-
-                <g className="cursor-pointer" onClick={() => { setActiveTab('itinerary'); setSelectedDay(1); }}>
-                  <circle cx="250" cy="215" r="5" fill="#0284c7" stroke="#fff" strokeWidth="1.5" />
-                  <text x="260" y="215" fontSize="9" fontWeight="bold" fill="#0369a1">🏖️ 미케비치</text>
-                </g>
-
-                <g className="cursor-pointer" onClick={() => { setActiveTab('itinerary'); setSelectedDay(3); }}>
-                  <circle cx="310" cy="420" r="10" fill="#10b981" className="animate-ping" opacity="0.3" />
-                  <circle cx="310" cy="420" r="6" fill="#10b981" stroke="#fff" strokeWidth="2" />
-                  <text x="260" y="440" fontSize="10" fontWeight="extrabold" fill="#065f46">🏮 호이안 올드타운</text>
-                  <text x="260" y="450" fontSize="8" fill="#047857">(소원배·야시장)</text>
-                </g>
-
-                <g className="cursor-pointer" onClick={() => { setActiveTab('itinerary'); setSelectedDay(3); }}>
-                  <circle cx="350" cy="410" r="5" fill="#059669" stroke="#fff" strokeWidth="1.5" />
-                  <text x="330" y="400" fontSize="9" fontWeight="bold" fill="#065f46">🛶 바구니배</text>
-                </g>
-              </svg>
-
-              <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-2 rounded-xl border border-slate-100 flex items-center justify-between gap-1 shadow-md">
-                <span className="text-[10px] font-black text-slate-500 px-1">동선 필터:</span>
-                {[1, 2, 3].map(d => (
-                  <button
-                    key={d}
-                    onClick={() => setSelectedDay(d)}
-                    className={`flex-1 py-1 px-2 rounded-lg text-xs font-extrabold transition-all ${selectedDay === d ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
-                  >
-                    {d}일차 코스
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-              <h5 className="text-xs font-bold text-amber-800">💡 아빠를 위한 거리 감각 팁!</h5>
-              <ul className="text-xs text-amber-900 mt-1.5 space-y-1 list-disc pl-4 leading-relaxed">
-                <li><strong>다낭 공항 ➡️ 다낭 시내(한시장):</strong> 차로 약 10~15분 거리</li>
-                <li><strong>다낭 시내 ➡️ 미케비치 호텔구역:</strong> 차로 약 10분 거리</li>
-                <li><strong>다낭 ➡️ 바나힐(서쪽 산꼭대기):</strong> 편도 차로 약 45~50분 거리</li>
-                <li><strong>다낭 ➡️ 호이안 올드타운(남쪽):</strong> 편도 차로 약 35~40분 거리</li>
-              </ul>
-            </div>
-          </div>
-        )}
-
-        {/* 탭 3: AI 여행 비서 (신규 연동) */}
-        {activeTab === 'aiAgent' && (
-          <div className="space-y-4">
-            {/* 가이드 소개 카드 */}
-            <div className="bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-2xl p-4 shadow-md flex items-center gap-3">
-              <div className="bg-white/20 p-3 rounded-full text-2xl">👩‍✈️</div>
-              <div>
-                <h3 className="text-sm font-bold">✨ AI 여행 비서 '제니'</h3>
-                <p className="text-[11px] text-teal-100 leading-normal mt-0.5">초등학교 1학년 딸아이의 정서적 발달과 아내분의 편안함을 챙기는 다낭 여행 전문 매뉴얼 가이드입니다.</p>
-              </div>
-            </div>
-
-            {/* 에러 노티 바 (alert 대신 노출) */}
             {aiError && (
-              <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3 text-xs flex justify-between items-center">
+              <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3 text-xs mb-3 flex justify-between">
                 <span>⚠️ {aiError}</span>
-                <button onClick={() => setAiError('')} className="font-bold underline ml-2">닫기</button>
+                <button onClick={() => setAiError('')} className="font-bold underline">X</button>
               </div>
             )}
 
-            {/* 소리 교실 (TTS 공부방) */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-              <h4 className="text-xs font-black text-teal-600 uppercase tracking-wide mb-2 flex items-center gap-1">
-                <span>🗣️</span> ✨ 딸아이와 함께하는 베트남어 한마디
-              </h4>
-              <p className="text-[10px] text-slate-500 mb-3">아이와 스피커 버튼을 눌러보세요! Gemini AI 비서가 현지 원어민 목소리로 또박또박 읽어줍니다.</p>
-              
-              <div className="space-y-2">
-                {studyPhrases.map((phrase, idx) => (
-                  <div key={idx} className="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                    <div>
-                      <p className="text-xs font-extrabold text-slate-800">{phrase.vietnamese} ({phrase.pronunciation})</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">{phrase.text}</p>
-                    </div>
-                    <button
-                      onClick={() => playTtsSpeech(phrase.vietnamese, idx)}
-                      disabled={playingId !== null}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${playingId === idx ? 'bg-teal-100 text-teal-800 animate-pulse' : 'bg-teal-600 text-white hover:bg-teal-700'}`}
-                    >
-                      {playingId === idx ? '🔊 재생중' : '✨ 🔊 소리듣기'}
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              {/* 커스텀 한마디 입력 번역 */}
-              <div className="mt-4 pt-3 border-t border-dashed border-slate-200 space-y-2">
-                <p className="text-[10px] font-bold text-slate-600">✍️ 원하는 문장 소리로 들려주기 (영어/베트남어 입력)</p>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={customPhrase}
-                    onChange={(e) => setCustomPhrase(e.target.value)}
-                    placeholder="예: Com rang (볶음밥), Cảm ơn"
-                    className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-teal-500"
-                  />
-                  <button
-                    onClick={handleCustomPhraseTts}
-                    disabled={isTtsLoading || !customPhrase.trim()}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors disabled:opacity-50"
-                  >
-                    {isTtsLoading ? '✨ 생성중...' : '✨ 발음 듣기'}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* 실시간 챗봇 인터페이스 */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col h-[320px] overflow-hidden">
-              <div className="bg-slate-100/80 px-3 py-2 border-b border-slate-200 flex justify-between items-center">
-                <span className="text-xs font-black text-slate-700">💬 실시간 제니 가이드</span>
-                <span className="text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-bold">online</span>
-              </div>
-
-              {/* 메시지 리스트 */}
-              <div className="flex-1 overflow-y-auto p-3 space-y-3">
-                {chatMessages.map((msg, idx) => (
-                  <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[85%] rounded-2xl px-3 py-2.5 text-xs leading-relaxed shadow-sm ${msg.role === 'user' ? 'bg-teal-600 text-white rounded-tr-none' : 'bg-slate-100 text-slate-800 rounded-tl-none'}`}>
-                      <p className="whitespace-pre-line">{msg.text}</p>
-                    </div>
-                  </div>
-                ))}
-                {isAiLoading && (
-                  <div className="flex justify-start">
-                    <div className="bg-slate-50 text-slate-500 rounded-2xl rounded-tl-none px-4 py-3 text-xs flex items-center gap-2 border border-slate-100">
-                      <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce"></span>
-                      <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                      <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                      <span className="text-[10px] text-slate-400">✨ 제니 가이드 답변 준비 중...</span>
-                    </div>
-                  </div>
-                )}
-                <div ref={chatEndRef} />
-              </div>
-
-              {/* 추천 질문 키워드 칩 */}
-              <div className="p-2 bg-slate-50 border-t border-slate-100 overflow-x-auto whitespace-nowrap scrollbar-none flex gap-1.5">
-                {[
-                  "👧 7세 아이 다낭 비상약",
-                  "🍜 안 매운 쌀국수 식당",
-                  "☔ 바나힐 비 올 때 꿀팁",
-                  "🎁 아이 맞춤 지비츠 시세",
-                ].map((chip, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSendMessage(chip)}
-                    className="flex-none bg-white hover:bg-teal-50 border border-slate-200 text-slate-600 hover:text-teal-800 px-2.5 py-1 rounded-full text-[10px] font-bold transition-all"
-                  >
-                    ✨ {chip}
-                  </button>
-                ))}
-              </div>
-
-              {/* 채팅 입력창 */}
-              <div className="p-2 border-t border-slate-200 flex gap-1.5 bg-white">
-                <input
-                  type="text"
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                  placeholder="예: 7세 아이랑 먹기 좋은 맛집 알려줘!"
-                  className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-teal-500"
-                />
-                <button
-                  onClick={() => handleSendMessage()}
-                  disabled={isAiLoading || !chatInput.trim()}
-                  className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl px-3 py-2 text-xs font-black transition-colors disabled:opacity-50"
-                >
-                  ✨ 전송
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 탭 4: 체크리스트 */}
-        {activeTab === 'checklist' && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-              <h3 className="text-base font-extrabold text-slate-800">✅ 우리가족 다낭 정복 미션 & 준비물</h3>
-              <p className="text-xs text-slate-500 mt-1">준비 단계부터 한 단계씩 완료하며 멋진 아빠가 되어 보세요!</p>
-            </div>
-
-            <div className="space-y-3">
-              {['준비물', '미션'].map(cat => (
-                <div key={cat} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-                  <h4 className="text-xs font-black text-teal-600 tracking-wide uppercase mb-3 flex items-center gap-1.5">
-                    <span className="w-1.5 h-3 bg-teal-500 rounded-full block"></span>
-                    {cat === '준비물' ? '📋 출발 전 필수 준비체크' : '🏆 아이에게 보물 같은 추억 선사 미션'}
-                  </h4>
-                  <div className="space-y-2.5">
-                    {todoList.filter(item => item.category === cat).map(item => (
-                      <label 
-                        key={item.id} 
-                        className={`flex items-start gap-3 p-2.5 rounded-xl border transition-all cursor-pointer ${item.checked ? 'bg-slate-50/50 border-slate-100' : 'border-slate-100 hover:bg-slate-50'}`}
-                      >
-                        <input 
-                          type="checkbox" 
-                          checked={item.checked} 
-                          onChange={() => toggleTodo(item.id)}
-                          className="mt-0.5 h-4.5 w-4.5 rounded-md border-slate-300 text-teal-600 focus:ring-teal-500" 
-                        />
-                        <span className={`text-xs leading-relaxed ${item.checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}`}>
-                          {item.text}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-2xl p-4 shadow-md">
-              <p className="text-xs font-extrabold">전체 달성도</p>
-              <div className="flex items-center gap-3 mt-1.5">
-                <div className="flex-1 bg-white/20 h-2.5 rounded-full overflow-hidden">
-                  <div 
-                    className="bg-white h-full transition-all duration-500"
-                    style={{ width: `${(todoList.filter(t => t.checked).length / todoList.length) * 100}%` }}
-                  ></div>
-                </div>
-                <span className="text-xs font-black">
-                  {Math.round((todoList.filter(t => t.checked).length / todoList.length) * 100)}%
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 탭 5: 실전 베트남 동 계산기 */}
-        {activeTab === 'calculator' && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-              <h3 className="text-base font-extrabold text-slate-800">🇻🇳 한시장에서 바가지 안 쓰는 간편 계산기</h3>
-              <p className="text-xs text-slate-500 mt-1">현지 상인이 부르는 동(VND)을 입력해 보세요. 즉시 원화(KRW)로 대략의 가치를 산출합니다.</p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+            {/* 탭 1: 일정 안내 */}
+            {activeTab === 'itinerary' && (
               <div>
-                <label className="text-xs font-extrabold text-slate-600 block mb-1.5">상인이 부르는 가격 (VND / 동)</label>
-                <div className="relative">
-                  <input 
-                    type="text" 
-                    value={vndInput}
-                    onChange={(e) => handleVndChange(e.target.value)}
-                    placeholder="예: 200,000" 
-                    className="w-full text-lg font-black text-teal-700 border-2 border-teal-100 rounded-xl px-4 py-3 focus:outline-none focus:border-teal-500 pr-12"
-                  />
-                  <span className="absolute right-4 top-4 text-xs text-slate-400 font-bold">동</span>
-                </div>
-              </div>
-
-              <div className="flex justify-center">
-                <div className="bg-teal-50 p-2.5 rounded-full border border-teal-100">
-                  <svg className="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-                  </svg>
-                </div>
-              </div>
-
-              <div className="bg-emerald-50 rounded-2xl p-4 border border-emerald-100 text-center">
-                <p className="text-xs font-extrabold text-emerald-800">실제 한국 돈 가치</p>
-                <p className="text-2xl font-black text-emerald-600 mt-1">
-                  약 {krwOutput.toLocaleString()} <span className="text-base font-bold text-slate-600">원</span>
-                </p>
-              </div>
-
-              {/* 자주 쓰는 상인 가격 템플릿 버튼 */}
-              <div>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2">원터치 빠른 템플릿</p>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { label: '지비츠 세트', value: '50000' },
-                    { label: '아오자이 맞춤', value: '350000' },
-                    { label: '해산물 점심', value: '800000' },
-                    { label: '코코넛 커피 3잔', value: '150000' },
-                    { label: '그랩 시내 택시', value: '60000' },
-                    { label: '그랩 호이안 장거리', value: '450000' },
-                  ].map((preset, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => handleVndChange(preset.value)}
-                      className="bg-slate-50 hover:bg-teal-50 hover:text-teal-700 border border-slate-100 hover:border-teal-200 py-2 px-1.5 rounded-xl text-[10px] font-bold text-slate-600 transition-all text-center"
-                    >
-                      <span className="block text-slate-400 text-[9px] mb-0.5">{preset.label}</span>
-                      {parseInt(preset.value).toLocaleString()}동
+                <div className="flex justify-between mb-4 gap-2">
+                  {[1, 2, 3].map(d => (
+                    <button key={d} onClick={() => setSelectedDay(d)} className={`flex-1 py-2 rounded-xl border text-center ${selectedDay === d ? 'border-teal-500 bg-teal-50 text-teal-800 font-bold' : 'bg-white text-slate-400'}`}>
+                      <span className="text-[9px] block">DAY</span>{d}일차
                     </button>
                   ))}
                 </div>
+                <div className="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl p-4 mb-4 border border-teal-100">
+                  <h3 className="text-sm font-black text-slate-800">{itineraryData[selectedDay-1].theme}</h3>
+                  <p className="text-xs text-slate-600 mt-1">{itineraryData[selectedDay-1].intro}</p>
+                </div>
+                <div className="space-y-4 border-l-2 border-dashed border-teal-200 pl-4 ml-2">
+                  {getDayItems().map((item, i) => (
+                    <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                      <div className="flex justify-between mb-1"><span className="text-xs font-bold text-teal-600 bg-teal-50 px-2 rounded">{item.time}</span><a href={item.googleUrl} target="_blank" className="text-[10px] text-slate-400 underline">🗺️ 지도인증 ↗</a></div>
+                      <h4 className="text-sm font-bold text-slate-800">{item.title}</h4>
+                      <p className="text-xs text-slate-600 mt-1">{item.description}</p>
+                      <div className="mt-2 bg-amber-50 p-2 rounded text-xs text-amber-900 leading-normal">👗 <strong>가족 팁:</strong> {item.kidsTip}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="bg-slate-100 rounded-2xl p-4 border border-slate-200">
-              <h4 className="text-xs font-bold text-slate-700">💡 한시장 흥정 팁!</h4>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                상인이 제시한 베트남 동에서 **뒤의 0을 하나 빼고 2로 나누면** 대략의 한국 돈(원화) 가치입니다. <br/>
-                상인들이 처음 부르는 가격은 통상 1.5배~2배 부풀려진 가격이므로, 웃으면서 천천히 깎아가며 계산해보세요!
-              </p>
-            </div>
-          </div>
-        )}
+            {/* 탭 2: 지도 보기 */}
+            {activeTab === 'map' && (
+              <div className="space-y-4">
+                <div className="relative w-full aspect-[4/5] bg-sky-50 rounded-2xl border border-sky-100 overflow-hidden shadow-inner">
+                  <svg viewBox="0 0 400 500" className="w-full h-full">
+                    <rect width="400" height="500" fill="#f0f7f9" />
+                    <path d="M 0 500 C 150 450, 200 300, 310 0 L 0 0 Z" fill="#e2efe0" opacity="0.8" />
+                    <text x="310" y="80" fill="#90b1c5" fontSize="10" fontWeight="bold">EAST SEA</text>
+                    <circle cx="50" cy="150" r="6" fill="#f59e0b" /><text x="60" y="153" fontSize="10" fontWeight="bold">⛰️ 바나힐</text>
+                    <circle cx="210" cy="190" r="6" fill="#0ea5e9" /><text x="220" y="193" fontSize="10" fontWeight="bold">🛍️ 다낭시내</text>
+                    <circle cx="250" cy="215" r="5" fill="#0284c7" /><text x="260" y="218" fontSize="9">🏖️ 미케비치</text>
+                    <circle cx="310" cy="420" r="6" fill="#10b981" /><text x="250" y="415" fontSize="10" fontWeight="bold">🏮 호이안 올드타운</text>
+                  </svg>
+                </div>
+              </div>
+            )}
 
-      </main>
+            {/* 탭 3: ✨ AI 여행 비서 구역 */}
+            {activeTab === 'aiAgent' && (
+              <div className="space-y-4">
+                {/* 오디오 회화 공부방 */}
+                <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                  <h4 className="text-xs font-black text-teal-600 mb-2">🗣️ 딸아이와 함께하는 실전 베트남어 발음</h4>
+                  <div className="space-y-2">
+                    {studyPhrases.map((p, idx) => (
+                      <div key={idx} className="flex justify-between items-center p-2 bg-slate-50 rounded-xl text-xs">
+                        <div>
+                          <p className="font-bold">{p.vietnamese} ({p.pronunciation})</p>
+                          <p className="text-[10px] text-slate-400">{p.text}</p>
+                        </div>
+                        <button onClick={() => playTtsSpeech(p.vietnamese, idx)} disabled={playingId !== null} className="bg-teal-600 text-white px-2.5 py-1 rounded font-bold text-[11px]">
+                          {playingId === idx ? '🔊 ...' : '🔊 듣기'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-      {/* 하단 고정 아빠 긴급 네비게이션 가이드 */}
-      <footer className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 flex justify-around items-center z-40 shadow-lg">
-        <div className="flex items-center gap-3 w-full">
-          <div className="flex-1 bg-teal-50 px-3 py-2 rounded-xl border border-teal-100 flex items-center gap-2">
-            <span className="text-lg">👨‍✈️</span>
-            <div>
-              <p className="text-[9px] text-slate-400 font-bold uppercase">아빠의 현지 매뉴얼</p>
-              <p className="text-xs font-extrabold text-teal-800">차량은 항상 그랩(Grab)만!</p>
-            </div>
-          </div>
-          <div className="flex-1 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-100 flex items-center gap-2">
-            <span className="text-lg">🥤</span>
-            <div>
-              <p className="text-[9px] text-slate-400 font-bold uppercase">딸아이 탈수 방지</p>
-              <p className="text-xs font-extrabold text-emerald-800">생수병 늘 가방에 챙기기</p>
-            </div>
-          </div>
+                {/* 제니 가이드 실시간 채팅 창 */}
+                <div className="bg-white rounded-2xl border border-slate-100 flex flex-col h-[280px] overflow-hidden">
+                  <div className="bg-slate-50 p-2 border-b text-xs font-bold text-slate-600">👩‍✈️ 가이드 제니와의 대화</div>
+                  <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
+                    {chatMessages.map((msg, idx) => (
+                      <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`p-2.5 rounded-xl max-w-[85%] ${msg.role === 'user' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-800'}`}>
+                          {msg.text}
+                        </div>
+                      </div>
+                    ))}
+                    {isAiLoading && <div className="text-slate-400 text-[11px] animate-pulse">✨ 제니 가이드가 생각 중입니다...</div>}
+                    <div ref={chatEndRef} />
+                  </div>
+                  <div className="p-2 border-t flex gap-2">
+                    <input type="text" value={chatInput} onChange={e => setChatInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendMessage()} placeholder="비상약 정보, 안 매운 맛집 등 질문!" className="flex-1 border rounded-lg px-2 py-1.5 text-xs" />
+                    <button onClick={() => handleSendMessage()} className="bg-teal-600 text-white px-3 rounded-lg text-xs font-bold">묻기</button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 탭 4: 체크리스트 */}
+            {activeTab === 'checklist' && (
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <h4 className="text-xs font-bold text-teal-600">📋 필수 체크리스트</h4>
+                {todoList.map(item => (
+                  <label key={item.id} className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <input type="checkbox" checked={item.checked} onChange={() => toggleTodo(item.id)} className="rounded text-teal-600" />
+                    <span className={item.checked ? 'line-through text-slate-300' : ''}>{item.text}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {/* 탭 5: 동 계산기 */}
+            {activeTab === 'calculator' && (
+              <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
+                <h4 className="text-xs font-bold text-slate-600">🇻🇳 상인이 부르는 베트남 동(VND) 입력</h4>
+                <input type="number" value={vndInput} onChange={e => handleVndChange(e.target.value)} placeholder="0을 하나 빼고 2로 나눕니다." className="w-full text-lg border rounded-xl p-2.5 font-bold text-teal-600" />
+                <div className="bg-emerald-50 text-emerald-800 p-4 rounded-xl text-center font-bold text-sm">
+                  우리나라 돈 가치: 약 {krwOutput.toLocaleString()} 원
+                </div>
+              </div>
+            )}
+
+          </main>
+
+          {/* 푸터 바 고정 */}
+          <footer className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t p-3 flex text-center text-[11px] font-bold text-slate-500 z-40">
+            <div className="flex-1">🚕 이동 시 항상 그랩(Grab) 앱 이용</div>
+            <div className="flex-1">🥤 아이 탈수 방지용 생수 상시 소지</div>
+          </footer>
+
         </div>
-      </footer>
+      );
+    }
 
-    </div>
-  );
-}
-        // 2. 맨 아래에 렌더링 코드를 추가합니다.
-        const root = RoyalDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
 </body>
 </html>
