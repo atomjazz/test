@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다낭-호이안 여행 타임라인</title>
+    <style>
+        :root {
+            --primary-color: #008080;
+            --accent-color: #ff7f50;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #004d4d);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .day-header {
+            background-color: #edf5f5;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .day-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .day-hotel {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .timeline {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            bottom: 1.5rem;
+            left: 2.5rem;
+            width: 2px;
+            background-color: #e0e0e0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 4rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .time {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            background: var(--card-bg);
+            padding: 2px 0;
+            width: 3.5rem;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 2.25rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .content {
+            background: #f9fbfb;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #ccc;
+        }
+
+        .content strong {
+            color: #111;
+        }
+
+        .tip-box {
+            background-color: #fff9f5;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .map-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 8px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 600px) {
+            .timeline::before { left: 1.5rem; }
+            .timeline-item { padding-left: 2.5rem; }
+            .time { position: relative; display: block; width: auto; margin-bottom: 0.3rem; }
+            .timeline-marker { left: 1.25rem; top: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>다낭 - 호이안 여행 타임라인</h1>
+        <p>2026.07.30(목) ~ 2026.08.03(월) | 4박 5일 알찬 일정</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 7/30 (목) -->
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">7/30 (목) | 베트남 도착</h2>
+                <span class="day-hotel">숙소: 윙크호텔</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">23:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>다낭 국제공항 도착</strong> 후 입국 심사 및 수하물 수령</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">00:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">그랩(Grab) 이용해 <strong>윙크호텔로 이동 및 체크인</strong> (약 15분 소요)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">00:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">호텔 투숙 및 휴식</div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div class="map-title">📍 주요 동선 (공항 ➔ 윙크호텔 센터)</div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.886367319329!2d108.21785537583626!3d16.071410139180738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219b6e680a6b5%3A0xc64448342410a0df!2sWink%20Hotel%20Danang%20Centre!5e0!3m2!1sko!2skr!4v1710000000000!5m2!1sko!2skr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- 7/31 (금) -->
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">7/31 (금) | 바나힐 투어</h2>
+                <span class="day-hotel">숙소: 다낭 시내 호텔 (미정)</span>
+            </div>
+            <div class="tip-box">
+                💡 <strong>바나힐 날씨 팁:</strong> 산 위라 날씨 변동이 심합니다. 아침에 날씨 상황이 너무 안 좋으면 8/1(토) 일정과 맞바꾸는 것을 추천합니다.
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">08:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">기상 및 <strong>윙크호텔 체크아웃</strong> (짐 보관 혹은 렌트카 적재)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">09:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>바나힐로 출발</strong> (약 50분 소요)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">10:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>바나힐 관광</strong> (케이블카, 골든브릿지, 프렌치 빌리지, 루지 및 점심 식사)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">15:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">관광 종료 후 다낭 시내로 이동</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">16:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>새로운 다낭 호텔 체크인</strong> 및 잠시 휴식</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">17:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">미케비치 산책 또는 로컬 맛집에서 저녁 식사 후 자유시간</div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div class="map-title">📍 주요 위치 (썬월드 바나힐)</div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.643354427494!2d107.99439637583562!3d16.031557039268713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3141f62198000001%3A0x86134b22db7db98f!2sSun%20World%20Ba%20Na%20Hills!5e0!3m2!1sko!2skr!4v1710000000001!5m2!1sko!2skr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- 8/1 (토) -->
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">8/1 (토) | 다낭 시내 정복</h2>
+                <span class="day-hotel">숙소: 다낭 시내 호텔 (미정)</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">08:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">아침 식사 후 <strong>영흥사(린응사)</strong>로 이동 (오전이 비교적 덜 덥습니다)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">09:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>영흥사 관람</strong> (거대 해수관음상 및 원숭이 출몰 구역 구경)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">11:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>한시장 쇼핑</strong> (아오자이, 원피스, 크록스 등 쇼핑)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">13:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">시내 점심 식사 후 <strong>콩카페</strong>에서 시원한 코코넛 커피 한잔</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">14:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">가장 더운 시간대, 시원하게 <strong>마사지/스파 타임</strong></div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">16:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">호텔로 복귀하여 시원하게 <strong>호텔 수영장 이용</strong> 및 휴식</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">18:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>선짜 야시장</strong> 구경 및 길거리 음식/해산물 저녁 식사</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">20:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>롯데마트</strong> 이동하여 대형 기념품 및 간식거리 쇼핑 후 귀가</div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div class="map-title">📍 시내 중심지 (다낭 한시장 주위)</div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.9715568434693!2d108.22152117583623!3d16.067117139190977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421831aa11a62f%3A0x7d06f1559828d115!2sHan%20Market!5e0!3m2!1sko!2skr!4v1710000000002!5m2!1sko!2skr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- 8/2 (일) -->
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">8/2 (일) | 호이안 & 빈원더스</h2>
+                <span class="day-hotel">숙소: 호이안 호텔 (미정)</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">08:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">체크아웃 후 <strong>호이안으로 이동</strong> (약 45분 소요)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">09:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>[선택] 쿠킹클래스 & 바구니배 투어</strong> (전통 시장 투어 포함 약 3시간 소요)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">12:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">호이안 로컬 맛집에서 점심 식사</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">13:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">남호이안 <strong>빈원더스</strong>로 이동</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">14:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>빈원더스 투어</strong> (리버 사파리, 워터파크, 민속촌 등 관람)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">18:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>호이안 올드타운</strong> 복귀 후 저녁 식사 및 버기카 투어</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">20:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">올드타운 야경 감상 및 투본강 <strong>소원배 탑승</strong> 후 호이안 숙소 체크인</div>
+                </div>
+            </div>
+            <div class="map-container">
+                <div class="map-title">📍 주요 위치 (남호이안 빈원더스)</div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3838.271391942188!2d108.41160377583271!3d15.842270939339396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420dd7216692bb%3A0xe5a3637e1b10a137!2sVinWonders%20Nam%20Hoi%20An!5e0!3m2!1sko!2skr!4v1710000000003!5m2!1sko!2skr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- 8/3 (월) -->
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">8/3 (월) | 마지막 쇼핑 & 출국</h2>
+                <span class="day-hotel">0.5박 숙소: 윙크호텔</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">09:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">조식 후 호이안 숙소 체크아웃, 다낭 시내로 복귀</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">10:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">다낭 <strong>윙크호텔(0.5박 숙소) 체크인</strong> 및 짐 보관</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">11:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>한시장 및 시내 재방문</strong> (추가 쇼핑 및 점심 식사)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">14:00</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">시원한 예쁜 로컬 카페 투어 및 티타임</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">15:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">출국 전 마지막 피로 회복을 위한 <strong>마사지/스파</strong></div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">17:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content"><strong>롯데마트 최종 쇼핑</strong> 및 마트 근처에서 저녁 식사</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">19:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">윙크호텔 복귀 후 샤워, 짐 압축 정리 및 침대에서 휴식</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">21:30</span>
+                    <div class="timeline-marker"></div>
+                    <div class="content">호텔 체크아웃 후 <strong>다낭 국제공항으로 이동 및 출국 수속</strong></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
