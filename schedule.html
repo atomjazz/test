@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다낭·호이안 5박 6일 가족 여행 계획표 (ATM·환전소 & 구글 지도 연동)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header Section -->
+    <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-950 text-white py-10 px-6 text-center custom-shadow relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-blue-500/30 text-blue-200 text-xs font-bold uppercase tracking-wider px-3 py-1.2 rounded-full border border-blue-500/20">Family Summer Vacation</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold mt-3 tracking-tight">다낭·호이안 5박 6일 가족 여행 일정표</h1>
+            <p class="text-indigo-200 mt-2 text-sm md:text-base font-light">
+                구성원: <strong class="text-white font-medium">나, 아내, 초등학교 1학년 딸 (3인)</strong> 
+                <span class="mx-2">|</span> 동선 맞춤 ATM·환전소 & 구글 지도 연동
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- 1. 핵심 요약 카드 -->
+        <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4 border-b pb-3 border-slate-100">
+                <i data-lucide="info" class="text-blue-600 w-5 h-5"></i> ✈️ 항공, 숙소 & 환전·ATM 핵심 팁 요약
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-semibold text-slate-600 w-24 inline-block">출국 항공편</span>
+                            <span class="text-slate-800">이스타항공 <span class="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs font-semibold">ZE0593</span><br>7월 30일(목) 20:35 인천 → 23:25 다낭(DAD)</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport" target="_blank" rel="noopener noreferrer" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg flex items-center gap-1 font-medium shrink-0 transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i> 공항 지도
+                        </a>
+                    </div>
+                    <div class="flex items-start justify-between gap-2 border-t pt-3 border-slate-50">
+                        <div>
+                            <span class="font-semibold text-slate-600 w-24 inline-block">귀국 항공편</span>
+                            <span class="text-slate-800">이스타항공 <span class="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs font-semibold">ZE0594</span><br>8월 4일(화) 00:25 다낭 → 06:55 인천(ICN)</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener noreferrer" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg flex items-center gap-1 font-medium shrink-0 transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i> 공항 지도
+                        </a>
+                    </div>
+                    <!-- 환전 / ATM 요약 바 -->
+                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-900 mt-2">
+                        <span class="font-bold block mb-1">💳 트래블로그/트래블월렛 수수료 무료 ATM</span>
+                        <strong>VPBank / TPBank / MSB 은행 ATM</strong>이 인출 수수료 0원입니다. 한시장·시내 곳곳에 위치해 있습니다.
+                    </div>
+                </div>
+
+                <div class="space-y-3 md:border-l md:pl-6 border-slate-100">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-semibold text-slate-600 block text-xs">숙소 1 & 3 (다낭 시내)</span>
+                            <span class="font-medium text-slate-900">아보라 부티크 호텔 (Avora Hotel)</span>
+                            <p class="text-xs text-slate-500">7.30~7.31(1박) / 8.03(0.5박 레이트체크아웃)</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Avora+Boutique+Hotel+Da+Nang" target="_blank" rel="noopener noreferrer" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg flex items-center gap-1 font-medium shrink-0 transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i> 지도
+                        </a>
+                    </div>
+                    <div class="flex items-start justify-between gap-2 border-t pt-3 border-slate-50">
+                        <div>
+                            <span class="font-semibold text-slate-600 block text-xs">숙소 2 (호이안 안방비치)</span>
+                            <span class="font-medium text-slate-900">윈덤 호이안 로얄 비치프론트</span>
+                            <p class="text-xs text-slate-500">7.31 ~ 8.03 (3박) | 프리미어 룸</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg flex items-center gap-1 font-medium shrink-0 transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i> 지도
+                        </a>
+                    </div>
+                    <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs text-emerald-900 mt-2">
+                        <span class="font-bold block mb-1">🔱 최고 환율 지폐 환전 추천 스팟</span>
+                        <strong>다낭 한시장 앞 금은방 거리(Soan Ha, Tam Thinh)</strong>가 환율이 가장 좋습니다. (달러 100달러 권종 준비 권장)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 여행 동선 지도 시각화 및 ATM/환전소 포함 구글 길찾기 -->
+        <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="map" class="text-blue-600 w-5 h-5"></i> 🗺️ 다낭·호이안 동선 & ATM·환전소 거점 지도
+                </h2>
+                <span class="text-xs text-slate-500 font-normal">노드를 클릭하면 구글 지도로 이동합니다</span>
+            </div>
+            
+            <!-- SVG 기반 반응형 여행 지도 다이어그램 -->
+            <div class="w-full bg-slate-50 rounded-xl p-4 border border-slate-100 overflow-x-auto">
+                <div class="min-w-[600px] h-[330px] relative">
+                    <svg class="w-full h-full" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                            </pattern>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                            </marker>
+                            <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid)" rx="8"/>
+
+                        <!-- 바다 영역 -->
+                        <path d="M 520 0 Q 550 150, 480 300 T 500 420 L 800 420 L 800 0 Z" fill="#eff6ff" opacity="0.8"/>
+                        <text x="680" y="210" fill="#93c5fd" font-size="14" font-weight="bold" letter-spacing="4">미케 비치 바다</text>
+
+                        <!-- 이동 경로 점선 (다낭시내 -> 호이안) -->
+                        <path d="M 230 150 Q 300 220, 520 340" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6,6"/>
+                        <path d="M 230 150 L 100 250" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)"/>
+                        <path d="M 520 340 L 100 250" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow-green)"/>
+
+                        <!-- 1. 바나힐 구역 -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills" target="_blank">
+                            <g transform="translate(100, 250)" class="cursor-pointer hover:opacity-80 transition-opacity">
+                                <circle r="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                                <text y="-8" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">🏔️ 바나힐</text>
+                                <text y="10" text-anchor="middle" font-size="9" fill="#b45309">골든브릿지/테마파크</text>
+                                <text y="24" text-anchor="middle" font-size="8" fill="#d97706" font-weight="bold">🏧 BIDV ATM 입구내</text>
+                            </g>
+                        </a>
+
+                        <!-- 2. 다낭 시내 구역 (한시장 금은방 + VPBank ATM) -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=Han+Market+Gold+Shop+Da+Nang" target="_blank">
+                            <g transform="translate(230, 150)" class="cursor-pointer hover:opacity-80 transition-opacity">
+                                <rect x="-80" y="-40" width="160" height="75" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                                <text y="-20" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">🏙️ 다낭 시내 & 한시장</text>
+                                <text y="-2" text-anchor="middle" font-size="9" fill="#1d4ed8">아보라호텔 / 한시장 / 목식당</text>
+                                <text y="13" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">🔱 한시장 금은방(환전 1위)</text>
+                                <text y="26" text-anchor="middle" font-size="8.5" fill="#047857" font-weight="bold">🏧 VPBank ATM (무수수료)</text>
+                            </g>
+                        </a>
+
+                        <!-- 3. 공항 구역 -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport" target="_blank">
+                            <g transform="translate(340, 65)">
+                                <rect x="-65" y="-22" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+                                <text y="-3" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">✈️ 다낭 국제공항</text>
+                                <text y="12" text-anchor="middle" font-size="8.5" fill="#2563eb">🏧 입국장 ATM & 환전부스</text>
+                            </g>
+                        </a>
+
+                        <!-- 공항 -> 다낭시내 연결선 -->
+                        <path d="M 340 87 L 250 110" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+                        <!-- 4. 호이안 구역 -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Ancient+Town+ATM" target="_blank">
+                            <g transform="translate(520, 340)" class="cursor-pointer hover:opacity-80 transition-opacity">
+                                <rect x="-90" y="-38" width="180" height="72" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+                                <text y="-18" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">🏮 호이안 & 올드타운</text>
+                                <text y="-2" text-anchor="middle" font-size="9" fill="#047857">윈덤 리조트 / 안방비치 / 야시장</text>
+                                <text y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">🏧 Agribank / Vietcombank ATM</text>
+                                <text y="24" text-anchor="middle" font-size="8" fill="#047857">(올드타운 입구 환전/출금)</text>
+                            </g>
+                        </a>
+
+                        <!-- 거리/시간 정보 표시 라벨 -->
+                        <rect x="290" y="250" width="140" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="360" y="265" text-anchor="middle" font-size="9.5" fill="#475569" font-weight="bold">시내 ↔ 호이안: 차량 약 45분</text>
+
+                        <rect x="50" y="145" width="120" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="110" y="160" text-anchor="middle" font-size="9.5" fill="#3b82f6" font-weight="bold">바나힐까지 약 1시간</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 주요 이동 경로 및 환전/ATM 원클릭 링크 -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+                <h3 class="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1">
+                    <i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-600"></i> 🔱 주요 환전소 & 수수료 무료 ATM 위치 원클릭 구글 지도
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Gold+Shop+Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 p-2 rounded-lg flex items-center justify-between text-amber-900 font-medium transition-colors">
+                        <span>🔱 한시장 금은방 환전거리</span>
+                        <i data-lucide="external-link" class="w-3 h-3 text-amber-600"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=VPBank+ATM+Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-2 rounded-lg flex items-center justify-between text-emerald-900 font-medium transition-colors">
+                        <span>🏧 VPBank ATM (무수수료)</span>
+                        <i data-lucide="external-link" class="w-3 h-3 text-emerald-600"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=TPBank+ATM+Da+Nang" target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-2 rounded-lg flex items-center justify-between text-emerald-900 font-medium transition-colors">
+                        <span>🏧 TPBank ATM (무수수료)</span>
+                        <i data-lucide="external-link" class="w-3 h-3 text-emerald-600"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Da+Nang+Currency+Exchange" target="_blank" rel="noopener noreferrer" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-2 rounded-lg flex items-center justify-between text-blue-900 font-medium transition-colors">
+                        <span>🔱 롯데마트 1층 환전소</span>
+                        <i data-lucide="external-link" class="w-3 h-3 text-blue-600"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 상세 일정 타임라인 (매일 ATM & 환전소 완벽 내장) -->
+        <div class="space-y-6">
+            
+            <!-- 1일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100 relative">
+                <div class="absolute top-6 right-6 bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">DAY 1</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6 border-l-4 border-blue-600 pl-3">
+                    7월 30일 (목) <span class="text-slate-400 font-normal">| 다낭 도착, 비상 현금 준비 & 휴식</span>
+                </h3>
+                <div class="relative border-l border-slate-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-blue-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="plane-takeoff" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-blue-600 font-bold text-sm w-16">20:35</span>
+                                <span class="font-bold text-slate-800 text-base">인천 국제공항 출발 (이스타항공 ZE0593)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 인천공항
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">비행시간 약 4시간 50분 / 위탁수하물 15kg 제공 / 아이 기내 스낵&물 준비</p>
+                    </div>
+
+                    <div class="relative bg-amber-50/60 p-4 rounded-xl border border-amber-100/80">
+                        <span class="absolute -left-9 top-5 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="banknote" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">동선 연계: 공항 비상 현금 인출/환전</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">23:25</span>
+                                <span class="font-bold text-slate-800 text-base">다낭 국제공항(DAD) 도착 및 비상 현금 준비</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+Airport+ATM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                    <i data-lucide="credit-card" class="w-3 h-3 text-emerald-600"></i> 공항 ATM
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+Airport+Currency+Exchange" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-700 bg-blue-100 hover:bg-blue-200 border border-blue-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                    <i data-lucide="coins" class="w-3 h-3 text-blue-600"></i> 공항 환전 부스
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">입국 심사 및 수하물 수령 후 입국장 출구 맞은편에 <strong>BIDV/Vietinbank ATM</strong>과 환전 부스가 있습니다. 첫날 그랩/팁용 소액 동(VND)이 필요할 경우 최소 금액만 인출/환전하세요 (나머지는 2일차 한시장 금은방이 가장 유리).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-slate-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="hotel" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-slate-500 font-bold text-sm w-16">24:00~</span>
+                                <span class="font-bold text-slate-800 text-base">아보라 부티크 호텔 체크인 및 휴식</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Avora+Boutique+Hotel+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 아보라 호텔
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">첫날 밤은 안전하고 조용한 호텔 체크인 후 숙면을 취하여 다음 날 딸 아이의 컨디션을 확보합니다.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100 relative">
+                <div class="absolute top-6 right-6 bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">DAY 2</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6 border-l-4 border-blue-600 pl-3">
+                    7월 31일 (금) <span class="text-slate-400 font-normal">| 메인 환전 & 무수수료 ATM 인출 후 호이안 이동</span>
+                </h3>
+                <div class="relative border-l border-slate-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-orange-400 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="coffee" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-orange-500 font-bold text-sm w-16">오전</span>
+                                <span class="font-bold text-slate-800 text-base">호텔 조식 후 한시장(Han Market) 이동</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 한시장
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">아보라 호텔에서 한시장까지 도보 3분 거리. 쇼핑 전 필수 환전/ATM 코스를 먼저 거칩니다.</p>
+                    </div>
+
+                    <!-- 2일차 핵심: 한시장 금은방 환전 & VPBank ATM -->
+                    <div class="relative bg-emerald-50/80 p-4 rounded-xl border border-emerald-200">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="coins" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">핵심 동선: 여행 경비 메인 환전 & ATM 인출</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-800 font-bold text-sm w-16">10:30</span>
+                                <span class="font-bold text-slate-900 text-base">한시장 금은방 거리 환전 & VPBank 무수수료 ATM 인출</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Soan+Ha+Gold+Shop+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                    <i data-lucide="store" class="w-3 h-3 text-amber-600"></i> 수안하 금은방
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=VPBank+ATM+Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                    <i data-lucide="credit-card" class="w-3 h-3 text-emerald-600"></i> VPBank ATM
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 text-sm mt-1">
+                            1) <strong>달러/원화 지폐 환전:</strong> 한시장 정문 바로 건너편 <strong>'수안하(Soan Ha)' 또는 '탐틴(Tam Thinh)' 금은방</strong>에서 환전합니다 (100달러 지폐가 가장 높은 환율 제공).<br>
+                            2) <strong>트래블카드 출금:</strong> 바로 인근 <strong>VPBank ATM</strong>에서 인출 수수료 0원으로 필요한 베트남 동을 기분 좋게 준비합니다.
+                        </p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-pink-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="sparkles" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-pink-600 font-bold text-sm w-16">11:30</span>
+                                <span class="font-bold text-slate-800 text-base">한시장 쇼핑 & 인근 네일샵 방문</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 한시장/네일
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">환전한 현금으로 아오자이, 원피스, 크록스 구매 후 아내와 딸 아이 네일 케어 타임.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-red-400 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="utensils" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-red-500 font-bold text-sm w-16">13:00</span>
+                                <span class="font-bold text-slate-800 text-base">점심 식사 - 티엔킴 (Thien Kim)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Thien+Kim+Restaurant+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 티엔킴
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">한시장 도보 2분 거리의 최고급 베트남 로컬 음식점에서 점심 식사 (카드/현금 모두 가능).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-emerald-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="car" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-600 font-bold text-sm w-16">14:00</span>
+                                <span class="font-bold text-slate-800 text-base">호이안 윈덤 리조트로 이동</span>
+                            </div>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Avora+Boutique+Hotel+Da+Nang&destination=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="navigation" class="w-3 h-3 text-emerald-600"></i> 이동 경로 지도
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">망고2/옥켄 연계 차량 이용 편안한 이동 (차량비 현금 준비 완료 상태).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-sky-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="home" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sky-600 font-bold text-sm w-16">15:00</span>
+                                <span class="font-bold text-slate-800 text-base">윈덤 호이안 리조트 체크인 및 휴식</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 윈덤 리조트
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">체크인 후 방 정돈 및 가벼운 휴식 (리조트 로비 내 비상용 Agribank ATM 설치되어 있음).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-teal-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="umbrella" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-teal-600 font-bold text-sm w-16">16:30</span>
+                                <span class="font-bold text-slate-800 text-base">안방 비치 (An Bang Beach) 산책 및 모래놀이</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=An+Bang+Beach+Hoi+An" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 안방비치
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">리조트 전용 비치와 맞닿은 안방 해변에서 딸 아이와 모래놀이 즐기기.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="shrub" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-amber-600 font-bold text-sm w-16">18:30</span>
+                                <span class="font-bold text-slate-800 text-base">저녁 식사 - 옥켄 (Oc Ken Restaurant)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Oc+Ken+Restaurant+Hoi+An" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 옥켄
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">현지 해산물 요리 맛보기 (로컬 식당이므로 현금 지불 권장).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-violet-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="heart-handshake" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-violet-600 font-bold text-sm w-16">20:00</span>
+                                <span class="font-bold text-slate-800 text-base">숙소 인근 마사지</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 리조트 주변
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">피로를 풀고 내일 일정을 위해 아늑한 수면 취하기.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100 relative">
+                <div class="absolute top-6 right-6 bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">DAY 3</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6 border-l-4 border-blue-600 pl-3">
+                    8월 1일 (토) <span class="text-slate-400 font-normal">| 수영장 힐링 및 올드타운 (소원배 현금 준비)</span>
+                </h3>
+                <div class="relative border-l border-slate-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-emerald-400 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="smile" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-500 font-bold text-sm w-16">09:00</span>
+                                <span class="font-bold text-slate-800 text-base">리조트 조식 및 키즈 액티비티</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 윈덤 리조트
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">아침 조식 후 키즈룸 액티비티를 통해 초1 딸 아이에게 즐거운 시간 제공.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-cyan-400 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="waves" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-cyan-500 font-bold text-sm w-16">13:30</span>
+                                <span class="font-bold text-slate-800 text-base">리조트 대형 메인 풀 수영 타임</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 수영장
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">더운 한낮 시원한 리조트 풀장에서 물놀이 즐기기.</p>
+                    </div>
+
+                    <div class="relative bg-emerald-50/70 p-4 rounded-xl border border-emerald-100/80">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="plus-circle" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">추천 일정 추가</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-700 font-bold text-sm w-16">15:30</span>
+                                <span class="font-bold text-slate-900 text-base">호이안 캄탄 코코넛배(바구니배) 체험</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Cam+Thanh+Coconut+Village+Hoi+An" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 코코넛 마을
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">올드타운 가기 전 길목에서 바구니배 체험 & 팁용 현금(소액) 소지 확인.</p>
+                    </div>
+
+                    <!-- 3일차 올드타운 ATM & 환전 부스 안내 -->
+                    <div class="relative bg-amber-50/70 p-4 rounded-xl border border-amber-100/80">
+                        <span class="absolute -left-9 top-5 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="coins" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">동선 연계: 올드타운 입구 ATM & 소원배 현금</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-600 font-bold text-sm w-16">17:30</span>
+                                <span class="font-bold text-slate-800 text-base">호이안 올드타운(Old Town) & 등불 소원배</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Agribank+ATM+Hoi+An+Ancient+Town" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="credit-card" class="w-3 h-3 text-amber-600"></i> 올드타운 입구 ATM
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">올드타운 입구(내원교 근처)에 <strong>Agribank / Vietcombank ATM</strong> 및 환전소가 위치해 있습니다. 소원배(약 15만 동/3인) 및 길거리 등불 구매, 야시장 간식용 현금이 부족하다면 여기서 인출/환전하세요.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-amber-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="utensils-crossed" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-amber-700 font-bold text-sm w-16">19:30</span>
+                                <span class="font-bold text-slate-800 text-base">저녁 식사 - 모나스냅 또는 야시장 맛집</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Night+Market" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 호이안 야시장
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">호이안 야시장 특유의 흥성스러운 야경 분위기를 즐기며 현지 먹거리 즐기기.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 4일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-indigo-100 relative">
+                <div class="absolute top-6 right-6 bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">SPECIAL DAY 4</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3 border-l-4 border-indigo-600 pl-3">
+                    8월 2일 (일) <span class="text-indigo-600 font-medium">| 바나힐 특급 투어 (루지 현금 준비)</span>
+                </h3>
+                <p class="text-xs text-slate-500 mb-6 pl-4 leading-relaxed">
+                    💡 <strong>노트북LM 핵심 요약 가이드:</strong> 해발 1,487m 초고지대로 기온이 약 8~10도 가량 낮습니다. <span class="text-indigo-600 font-semibold">운동화</span>와 온 가족 <span class="text-indigo-600 font-semibold">얇은 바람막이(겉옷)</span>를 구비하세요. 귀 먹먹함을 달래줄 아이용 껌/사탕도 준비하세요!
+                </p>
+
+                <div class="relative border-l border-indigo-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="car" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">08:00</span>
+                                <span class="font-bold text-slate-800 text-base">바나힐 전용 단독 차량 탑승 출발</span>
+                            </div>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Wyndham+Royal+Beachfront+Resort+Hoian&destination=Sun+World+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="navigation" class="w-3 h-3 text-indigo-600"></i> 바나힐 경로
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">호이안 윈덤 리조트에서 전용 대기 차량 기사님과 만나 바나힐로 이동 (약 50분 소요).</p>
+                    </div>
+
+                    <!-- 4일차 바나힐 입구 ATM 안내 -->
+                    <div class="relative bg-amber-50/70 p-4 rounded-xl border border-amber-100/80">
+                        <span class="absolute -left-9 top-5 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="credit-card" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">동선 연계: 바나힐 비상 ATM</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">08:50</span>
+                                <span class="font-bold text-slate-800 text-base">바나힐 입구 도착, QR코드 입장 & ATM 안내</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills+ATM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-amber-600"></i> 바나힐 ATM
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">바나힐 티켓 매표소 근처 에스컬레이터 옆에 <strong>BIDV/Agribank ATM</strong>이 설치되어 있습니다. 루지(1인당 7만 동) 탑승 및 야외 간식 구매 시 현금이 필요하므로 미리 소액 권종을 준비하세요.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="cable-car" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">09:10</span>
+                                <span class="font-bold text-slate-800 text-base">[1단계] 호이안 역(Hoi An) → 마르세유 역(Marseille)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 케이블카 승차장
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">약 22분 동안 원시림과 폭포 위를 지나는 기네스북 케이블카 조망.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="camera" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-amber-600 font-bold text-sm w-16">09:35</span>
+                                <span class="font-bold text-slate-800 text-base">[골든브릿지] 골든브릿지 & 사랑의 정원 & 린응사</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Golden+Bridge+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 골든 브릿지
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">두 손 모형 골든브릿지 스팟 사진 촬영. 이후 '사랑의 정원', '린응사' 관람.</p>
+                    </div>
+
+                    <div class="relative bg-amber-50/70 p-4 rounded-xl border border-amber-100/80">
+                        <span class="absolute -left-9 top-5 bg-amber-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="zap" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">루지 결제 팁 (현금 소지)</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-amber-700 font-bold text-sm w-16">11:00</span>
+                                <span class="font-bold text-slate-900 text-base">알파인코스터(루지) 오픈런 탑승 & 판타지파크</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Fantasy+Park+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 판타지파크
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">루지 매표소 우측 부스에서 <u>1인당 7만 동 현금 결제</u> 후 탑승. 이후 지하 실내 '판타지 파크' 이동.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="beer" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">12:30</span>
+                                <span class="font-bold text-slate-800 text-base">비어플라자 & 브루하우스 시원한 점심식사</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Beer+Plaza+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 비어 플라자
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">무료 맥주 교환권 사용 생맥주와 소시지 플래터, 꼬치구이, 감자튀김 식사 (카드 및 현금 결제 가능).</p>
+                    </div>
+
+                    <div class="relative bg-emerald-50/70 p-4 rounded-xl border border-emerald-100/80">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="chevron-down-circle" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">한 번에 내려오는 귀환 꿀팁</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-700 font-bold text-sm w-16">14:40</span>
+                                <span class="font-bold text-slate-900 text-base">[하산] 인도차이나 역(L'Indochine) 탑승 → 직행 하산</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 인도차이나 역
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">10번 '인도차이나 역'에서 한 번만 타고 중간 정류장 없이 약 20분 만에 지상으로 직행 하산.</p>
+                    </div>
+
+                    <div class="relative bg-emerald-50/70 p-4 rounded-xl border border-emerald-100/80">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="plus" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">추천 일정 추가</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-700 font-bold text-sm w-16">16:00</span>
+                                <span class="font-bold text-slate-900 text-base">리조트 복귀 후 휴식 및 안방비치 일몰</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=An+Bang+Beach+Hoi+An" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 안방비치 일몰
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">리조트 방에서 낮잠 후, 황금빛 일몰이 내려앉는 해변에서 사진 찍기.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="utensils" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">18:30</span>
+                                <span class="font-bold text-slate-800 text-base">저녁 식사 - 당근 레스토랑</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Dang+Guan+Restaurant+Hoi+An" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 당근 레스토랑
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">한국인 입맛을 평정한 호이안 최고 친화적 퓨전 요리 베트남 식당.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="heart" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">20:00</span>
+                                <span class="font-bold text-slate-800 text-base">웰니스 스파 발마사지</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 웰니스 스파
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">피로했던 발바닥과 종아리 근육을 풀어주는 가족 발마사지.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 5일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100 relative">
+                <div class="absolute top-6 right-6 bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">DAY 5</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6 border-l-4 border-blue-600 pl-3">
+                    8월 3일 (월) <span class="text-slate-400 font-normal">| 다낭 귀환, 롯데마트 환전 & 마지막 만찬</span>
+                </h3>
+                <div class="relative border-l border-slate-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-blue-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="calendar" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-blue-600 font-bold text-sm w-16">오전~12:00</span>
+                                <span class="font-bold text-slate-800 text-base">리조트 체크아웃 후 다낭 이동</span>
+                            </div>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Wyndham+Royal+Beachfront+Resort+Hoian&destination=Avora+Boutique+Hotel+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="navigation" class="w-3 h-3 text-emerald-600"></i> 다낭 이동 경로
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">수영장 산책 후 12시 정기 체크아웃을 수행하고 다낭 시내로 이동.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-blue-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="utensils" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-blue-600 font-bold text-sm w-16">12:30</span>
+                                <span class="font-bold text-slate-800 text-base">점심 식사 - 나벱 (Nha Bep)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Nha+Bep+Restaurant+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 나벱
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">다낭 시내 최고의 깔끔함을 자랑하는 베트남 정식 맛집.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="door-open" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-600 font-bold text-sm w-16">14:00</span>
+                                <span class="font-bold text-slate-800 text-base">아보라 부티크 호텔 0.5박 체크인 (베이스캠프)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Avora+Boutique+Hotel+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 아보라 호텔
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">한밤중 귀국 전 아이와 함께 쾌적한 휴식과 샤워를 할 수 있는 베이스캠프.</p>
+                    </div>
+
+                    <!-- 5일차 롯데마트 환전소 & ATM 안내 -->
+                    <div class="relative bg-emerald-50/70 p-4 rounded-xl border border-emerald-100/80">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="shopping-bag" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">동선 연계: 롯데마트 환전소 & VPBank/BIDV ATM</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-blue-600 font-bold text-sm w-16">15:00</span>
+                                <span class="font-bold text-slate-800 text-base">엘스토어 & 롯데마트 쇼핑 (1층 환전소)</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Da+Nang+Currency+Exchange" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2 py-0.5 rounded-full font-medium transition-colors">
+                                    <i data-lucide="coins" class="w-3 h-3 text-emerald-600"></i> 롯데마트 환전소
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Da+Nang+ATM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-800 bg-blue-100 hover:bg-blue-200 border border-blue-300 px-2 py-0.5 rounded-full font-medium transition-colors">
+                                    <i data-lucide="credit-card" class="w-3 h-3 text-blue-600"></i> 롯데마트 ATM
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1"><strong>롯데마트 다낭점 1층 입구 전용 환전소</strong>가 있어 투명한 환율로 잔여 달러 환전이 가능하며, 입구 쪽에 <strong>VPBank 및 BIDV ATM</strong>이 바로 배치되어 있어 기념품 쇼핑 전 현금을 안전하게 보충할 수 있습니다.</p>
+                    </div>
+
+                    <div class="relative bg-indigo-50/70 p-4 rounded-xl border border-indigo-100/80">
+                        <span class="absolute -left-9 top-5 bg-indigo-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="check" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">예약 완료 정보 연동</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-indigo-700 font-bold text-sm w-16">18:00</span>
+                                <span class="font-bold text-slate-900 text-base">마지막 만찬 - 목식당 (Mộc Quán Seafood)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Moc+Quan+Seafood+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 목식당
+                            </a>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1"><u>'Im So-mi' 성함으로 3인 에어컨 룸 확정 예약</u>. 시그니처 타이거 왕새우, 모닝글로리 맛보기 (카카오페이/카드/현금 결제 가능).</p>
+                    </div>
+
+                    <div class="relative bg-emerald-50/70 p-4 rounded-xl border border-emerald-100/80">
+                        <span class="absolute -left-9 top-5 bg-emerald-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="plus" class="w-3 h-3"></i></span>
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md mb-1.5 uppercase">추천 일정 추가</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-emerald-700 font-bold text-sm w-16">20:00</span>
+                                <span class="font-bold text-slate-900 text-base">다낭 용다리 야경 드라이브 및 미케비치 카페</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Dragon+Bridge+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-full font-medium transition-colors">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 용다리
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=My+Khe+Beach+Da+Nang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-full font-medium transition-colors">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 미케비치
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-1">멋스러운 조명의 용다리 야경을 감상하며 사진을 남기고, 해변 카페에서 음료 마시기.</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-slate-500 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="shower-head" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-slate-500 font-bold text-sm w-16">22:00</span>
+                                <span class="font-bold text-slate-800 text-base">호텔 샤워 후 공항 샌딩 출발</span>
+                            </div>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Avora+Boutique+Hotel+Da+Nang&destination=Da+Nang+International+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="navigation" class="w-3 h-3 text-blue-600"></i> 공항 경로
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">아보라 호텔에서 샤워 후 뽀송한 옷으로 갈아입은 뒤 드랍 차량으로 공항 진입.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 6일차 -->
+            <div class="bg-white rounded-2xl p-6 custom-shadow border border-slate-100 relative">
+                <div class="absolute top-6 right-6 bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">DAY 6</div>
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6 border-l-4 border-blue-600 pl-3">
+                    8월 4일 (화) <span class="text-slate-400 font-normal">| 한국 도착 및 추억 저장</span>
+                </h3>
+                <div class="relative border-l border-slate-100 pl-6 ml-3 space-y-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-slate-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="plane-takeoff" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-slate-600 font-bold text-sm w-16">00:25</span>
+                                <span class="font-bold text-slate-800 text-base">다낭 국제공항 출발 (ZE0594)</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 다낭공항
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">수면을 취하며 귀국 비행기 탑승 (비행시간 약 4시간 55분).</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-9 top-1 bg-blue-600 text-white p-1 rounded-full ring-4 ring-white"><i data-lucide="home" class="w-3 h-3"></i></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-blue-600 font-bold text-sm w-16">06:55</span>
+                                <span class="font-bold text-slate-800 text-base">인천 국제공항 도착 및 귀가</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full font-medium transition-colors">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-red-500"></i> 인천공항
+                            </a>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-1">소중한 추억을 안고 무사히 도착하여 집으로 이동.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4. 상세 맵 정보 및 ATM/환전소 핀포인트 원클릭 가이드 -->
+        <div class="bg-indigo-900 text-white rounded-2xl p-6 custom-shadow">
+            <h3 class="text-lg font-bold flex items-center gap-2 mb-3">
+                <i data-lucide="map-pin" class="text-amber-400 w-5 h-5"></i> 다낭·호이안 명소 & ATM·환전소 원클릭 구글 지도 모음
+            </h3>
+            <p class="text-indigo-200 text-sm mb-4 leading-relaxed">
+                클릭하시면 해당 장소/ATM/환전소의 구글 지도 위치가 즉시 열립니다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+                <div class="bg-indigo-950/50 p-4 rounded-xl border border-indigo-700/30 space-y-2">
+                    <span class="font-bold text-amber-300 block text-sm border-b border-indigo-800 pb-1">🏙️ 다낭 시내 & 환전/ATM</span>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Soan+Ha+Gold+Shop+Da+Nang" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-amber-200 hover:text-white py-0.5">
+                        <span>• 🔱 한시장 수안하 금은방 (환전 1위)</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=VPBank+ATM+Han+Market+Da+Nang" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-emerald-200 hover:text-white py-0.5">
+                        <span>• 🏧 VPBank ATM (수수료 0원)</span><i data-lucide="external-link" class="w-3 h-3 text-emerald-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Avora+Boutique+Hotel+Da+Nang" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 아보라 부티크 호텔</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Da+Nang+Currency+Exchange" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 🔱 롯데마트 1층 환전소 & ATM</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Moc+Quan+Seafood+Da+Nang" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 목식당 (Mộc Quán)</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                </div>
+
+                <div class="bg-indigo-950/50 p-4 rounded-xl border border-indigo-700/30 space-y-2">
+                    <span class="font-bold text-amber-300 block text-sm border-b border-indigo-800 pb-1">🏮 호이안 & 올드타운 ATM</span>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wyndham+Royal+Beachfront+Resort+Hoian" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 윈덤 호이안 리조트</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Agribank+ATM+Hoi+An+Ancient+Town" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-emerald-200 hover:text-white py-0.5">
+                        <span>• 🏧 Agribank ATM (올드타운 입구)</span><i data-lucide="external-link" class="w-3 h-3 text-emerald-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cam+Thanh+Coconut+Village+Hoi+An" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 캄탄 코코넛 마을</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Ancient+Town" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 호이안 올드타운 & 소원배</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                </div>
+
+                <div class="bg-indigo-950/50 p-4 rounded-xl border border-indigo-700/30 space-y-2">
+                    <span class="font-bold text-amber-300 block text-sm border-b border-indigo-800 pb-1">🏔️ 바나힐 & 공항</span>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills+ATM" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-amber-200 hover:text-white py-0.5">
+                        <span>• 🏧 바나힐 매표소 에스컬레이터 ATM</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Golden+Bridge+Ba+Na+Hills" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 골든 브릿지 (Golden Bridge)</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Da+Nang+Airport+ATM" target="_blank" rel="noopener noreferrer" class="flex justify-between items-center text-indigo-100 hover:text-white py-0.5">
+                        <span>• 🏧 다낭 공항 입국장 ATM & 환전소</span><i data-lucide="external-link" class="w-3 h-3 text-amber-400"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lucide Icons Initialize -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

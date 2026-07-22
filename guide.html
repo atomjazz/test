@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>베트남 입국신고서 & 그랩(Grab) 사용법 완전정복 가이드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter / Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .vn-red {
+            background-color: #da251d;
+        }
+        .text-vn-red {
+            color: #da251d;
+        }
+        .border-vn-red {
+            border-color: #da251d;
+        }
+        .tooltip-box {
+            display: none;
+        }
+        .form-field:focus-within .tooltip-box {
+            display: block;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full vn-red text-yellow-300 font-bold text-xl shadow">
+                    ★
+                </span>
+                <span class="text-lg font-bold tracking-tight">베트남 여행 통합 가이드</span>
+            </div>
+            <nav class="hidden md:flex space-x-1">
+                <button onclick="switchTab('form')" id="nav-form" class="px-3 py-2 rounded-lg text-xs font-medium transition-colors bg-red-600 text-white">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i>신고서 작성 체험
+                </button>
+                <button onclick="switchTab('visa')" id="nav-visa" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-passport mr-1.5"></i>비자 / 규정
+                </button>
+                <button onclick="switchTab('customs')" id="nav-customs" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-suitcase mr-1.5"></i>세관신고
+                </button>
+                <button onclick="switchTab('grab')" id="nav-grab" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-taxi mr-1.5 text-emerald-400"></i>그랩(Grab) 사용법
+                </button>
+                <button onclick="switchTab('faq')" id="nav-faq" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-circle-question mr-1.5"></i>FAQ
+                </button>
+            </nav>
+            <div class="flex items-center space-x-2">
+                <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 flex items-center">
+                    <i class="fa-solid fa-print mr-1.5"></i>인쇄 / PDF
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Sub-Menu -->
+        <div class="md:hidden flex overflow-x-auto bg-slate-800 px-2 py-1.5 space-x-1 border-t border-slate-700 text-xs no-print">
+            <button onclick="switchTab('form')" id="m-nav-form" class="px-2.5 py-1.5 rounded-md whitespace-nowrap bg-red-600 text-white font-medium">신고서 작성</button>
+            <button onclick="switchTab('visa')" id="m-nav-visa" class="px-2.5 py-1.5 rounded-md whitespace-nowrap text-slate-300">비자/규정</button>
+            <button onclick="switchTab('customs')" id="m-nav-customs" class="px-2.5 py-1.5 rounded-md whitespace-nowrap text-slate-300">세관신고</button>
+            <button onclick="switchTab('grab')" id="m-nav-grab" class="px-2.5 py-1.5 rounded-md whitespace-nowrap text-emerald-400 font-semibold">그랩 사용법</button>
+            <button onclick="switchTab('faq')" id="m-nav-faq" class="px-2.5 py-1.5 rounded-md whitespace-nowrap text-slate-300">FAQ</button>
+        </div>
+    </header>
+
+    <!-- Hero Announcement -->
+    <div class="bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white py-6 px-4 shadow-inner no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="bg-yellow-400 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">업데이트 완료</span>
+                <h1 class="text-xl sm:text-2xl font-bold mt-1">베트남 여행 필수 가이드 & 그랩 완벽 가이드</h1>
+                <p class="text-xs sm:text-sm text-red-100 mt-1">
+                    입국 서식 시뮬레이션부터 베트남에서 가장 유용한 이동 수단인 그랩(Grab) 사용법까지 한곳에서 확인하세요.
+                </p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 text-xs flex items-center space-x-3 shrink-0">
+                <i class="fa-solid fa-taxi text-2xl text-emerald-300"></i>
+                <div>
+                    <div class="font-bold text-emerald-200">베트남 필수 앱</div>
+                    <div class="text-lg font-extrabold">그랩(Grab) 완벽 마스터</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- TAB 1: FORM DECLARATION SIMULATOR -->
+        <section id="tab-form" class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center">
+                            <i class="fa-solid fa-file-signature text-red-600 mr-2.5"></i>
+                            베트남 입국/세관 신고서 샘플 작성해보기
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            아래 입력란을 클릭하면 각 항목의 **한글 의미와 정확한 작성 방법** 팁이 표시됩니다.
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="fillSampleData()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition-colors border border-slate-300">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1"></i> 예시 데이터 자동 채우기
+                        </button>
+                        <button onclick="resetForm()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs rounded-lg font-medium transition-colors border border-slate-300">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 초기화
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-amber-50 border-l-4 border-amber-400 p-3.5 rounded-r-lg text-xs sm:text-sm text-amber-800 flex items-start space-x-3">
+                    <i class="fa-solid fa-circle-info text-amber-500 text-base mt-0.5 shrink-0"></i>
+                    <div>
+                        <strong class="font-semibold">작성 시 절대 유의 사항:</strong> 모든 영문은 **여권 상의 영문 스펠링과 동일하게 대문자(ALL CAPS)**로 작성해야 하며, 날짜는 **일/월/년(DD/MM/YYYY)** 순서로 기입해야 합니다.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left: Interactive Form (2 Cols) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-red-700 text-white px-6 py-4 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-200 font-semibold block">Socialist Republic of Vietnam</span>
+                            <h3 class="text-lg font-bold tracking-tight">ENTRY / DEPARTURE DECLARATION (입국 신고서)</h3>
+                        </div>
+                        <span class="text-xs bg-red-800 border border-red-500 px-2.5 py-1 rounded text-red-100 hidden sm:inline-block">FORM NA1 / CUSTOMS</span>
+                    </div>
+
+                    <form id="declarationForm" class="p-6 space-y-5" onsubmit="event.preventDefault();">
+                        <div class="border-b border-slate-100 pb-5">
+                            <h4 class="text-xs font-bold uppercase text-red-600 tracking-wider mb-4 flex items-center">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 inline-flex items-center justify-center text-xs mr-2">1</span>
+                                인적 사항 (Personal Information)
+                            </h4>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">
+                                        1. Full Name (성명) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="input-fullname" placeholder="HONG GILDONG" onfocus="showTip('fullname')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold tracking-wide uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all">
+                                    <span class="text-[11px] text-slate-400 mt-0.5 block">여권 표기 영문 이름 (대문자)</span>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="form-field relative">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">2. Gender (성별)</label>
+                                        <select id="input-gender" onfocus="showTip('gender')"
+                                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                            <option value="MALE">Male (남)</option>
+                                            <option value="FEMALE">Female (여)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field relative">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">3. Date of Birth</label>
+                                        <input type="text" id="input-dob" placeholder="DD/MM/YYYY" onfocus="showTip('dob')"
+                                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                        <span class="text-[11px] text-slate-400 mt-0.5 block">예: 15/08/1990</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">4. Nationality (국적)</label>
+                                    <input type="text" id="input-nationality" value="REPUBLIC OF KOREA" onfocus="showTip('nationality')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">5. Passport No. (여권번호)</label>
+                                    <input type="text" id="input-passport" placeholder="M123A4567" onfocus="showTip('passport')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-100 pb-5">
+                            <h4 class="text-xs font-bold uppercase text-red-600 tracking-wider mb-4 flex items-center">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 inline-flex items-center justify-center text-xs mr-2">2</span>
+                                비행 및 입국 정보 (Flight & Entry)
+                            </h4>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">6. Flight / Vessel No. (항공 편명)</label>
+                                    <input type="text" id="input-flight" placeholder="VN415 또는 VJ881" onfocus="showTip('flight')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">7. Port of Entry (입국 공항)</label>
+                                    <select id="input-port" onfocus="showTip('port')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                        <option value="DANANG">Da Nang (다낭 공항 - DAD)</option>
+                                        <option value="HANOI">Hanoi / Noi Bai (하노이 공항 - HAN)</option>
+                                        <option value="HOCHIMINH">Ho Chi Minh / Tan Son Nhat (호치민 공항 - SGN)</option>
+                                        <option value="NHA TRANG">Cam Ranh / Nha Trang (나트랑 공항 - CXR)</option>
+                                        <option value="PHU QUOC">Phu Quoc (푸꾸옥 공항 - PQC)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">8. Purpose of Entry (입국 목적)</label>
+                                    <select id="input-purpose" onfocus="showTip('purpose')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                        <option value="TOURISM">Tourism (관광 / 여행)</option>
+                                        <option value="BUSINESS">Business (비즈니스 / 출장)</option>
+                                        <option value="VISIT">Official / Visiting Relatives (방문)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">9. Duration of Stay (체류 기간)</label>
+                                    <input type="text" id="input-duration" placeholder="5 DAYS" onfocus="showTip('duration')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-red-600 tracking-wider mb-4 flex items-center">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 inline-flex items-center justify-center text-xs mr-2">3</span>
+                                현지 체류지 정보 (Address in Vietnam)
+                            </h4>
+
+                            <div class="space-y-4">
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">10. Temporary Address in Vietnam (체류할 호텔/숙소 영문 주소)</label>
+                                    <input type="text" id="input-address" placeholder="HYATT REGENCY DANANG RESORT, DA NANG" onfocus="showTip('address')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+
+                                <div class="form-field relative">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">11. Contact Phone Number (현지 연락처 또는 본인 휴대폰)</label>
+                                    <input type="text" id="input-phone" placeholder="+82 10-1234-5678" onfocus="showTip('phone')"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex justify-end">
+                            <button type="button" onclick="validateFormPreview()" class="w-full sm:w-auto px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium text-sm rounded-xl shadow-md transition-all flex items-center justify-center">
+                                <i class="fa-solid fa-circle-check mr-2"></i> 작성 내용 검토 및 제출 확인
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Real-time Guidance Box & Live Preview -->
+                <div class="space-y-6">
+                    <div id="tip-card" class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-2xl shadow-md relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 text-slate-700/30 text-8xl pointer-events-none">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex items-center space-x-2 text-amber-400 text-xs font-bold tracking-wider uppercase mb-2">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>필드 작성 도움말</span>
+                            </div>
+                            <h3 id="tip-title" class="text-lg font-bold text-white mb-2">항목을 선택해 주세요</h3>
+                            <p id="tip-desc" class="text-sm text-slate-300 leading-relaxed">
+                                왼쪽 양식에서 작성하고자 하는 입력칸을 클릭하시면 해당 항목의 정확한 번역과 주의해야 할 작성 가이드가 여기에 표시됩니다.
+                            </p>
+                            <div id="tip-example" class="mt-4 p-3 bg-slate-800/80 rounded-lg border border-slate-700 text-xs text-amber-300 hidden">
+                                <strong>작성 예시:</strong> <span id="tip-example-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center justify-between">
+                            <span><i class="fa-solid fa-passport text-red-600 mr-2"></i>실시간 입력 요약</span>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">미리보기</span>
+                        </h3>
+
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-500">성명 (Full Name)</span>
+                                <span id="summary-name" class="font-bold text-slate-900 uppercase">미입력</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-500">생년월일 (DOB)</span>
+                                <span id="summary-dob" class="font-medium text-slate-800">미입력</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-500">여권번호 (Passport)</span>
+                                <span id="summary-passport" class="font-bold text-slate-900 uppercase">미입력</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-500">항공편 (Flight No)</span>
+                                <span id="summary-flight" class="font-medium text-slate-800 uppercase">미입력</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-500">체류 숙소 (Address)</span>
+                                <span id="summary-address" class="font-medium text-slate-800 truncate max-w-[180px] text-right">미입력</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-2">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-800 flex items-start space-x-2">
+                                <i class="fa-solid fa-check-circle text-emerald-600 mt-0.5 shrink-0"></i>
+                                <span>현재 대한민국 국민은 <strong>45일 이하 관광 목적 입국 시 종이 입국신고서 제출이 면제</strong>됩니다.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: VISA RULES -->
+        <section id="tab-visa" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center">
+                    <i class="fa-solid fa-passport text-red-600 mr-2.5"></i>
+                    베트남 비자 및 입국 요건 규정
+                </h2>
+                <p class="text-slate-600 text-sm">대한민국 국민 기준 베트남 입국 시 필요한 무비자 조건 및 전자비자 발급 지침입니다.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="border-2 border-emerald-500 rounded-2xl p-6 bg-emerald-50/30 relative flex flex-col justify-between">
+                        <span class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase">가장 일반적</span>
+                        <div>
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">45일</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-base">한국인 관광 무비자 입국</h3>
+                                    <span class="text-xs text-emerald-700 font-medium">별도 비자 신청 불필요</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-slate-700 mt-4">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-600 mr-2 mt-0.5"></i><span><strong>최대 45일 체류 가능</strong></span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-600 mr-2 mt-0.5"></i><span><strong>여권 잔여 유효기간:</strong> 6개월 이상 필수</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-600 mr-2 mt-0.5"></i><span><strong>출국 항공권(리턴티켓)</strong> 소지 필수</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-2xl p-6 bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">90일</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-base">전자비자 (E-Visa)</h3>
+                                    <span class="text-xs text-blue-600 font-medium">장기 체류 / 복수 입국 가능</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-slate-700 mt-4">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i><span>45일 이상 체류자 및 복수 입국 필요자 대상</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i><span>공식 이민국 웹사이트에서 온라인 신청 (약 3~5일 소요)</span></li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 text-xs">
+                            <a href="https://evisa.xuatnhapcanh.gov.vn" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">
+                                베트남 공식 E-Visa 신청 페이지 바로가기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CUSTOMS -->
+        <section id="tab-customs" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center">
+                    <i class="fa-solid fa-suitcase text-red-600 mr-2.5"></i>
+                    베트남 세관 신고 기준 및 면세 한도
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold mb-3"><i class="fa-solid fa-money-bill-wave"></i></div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">외화 통화 신고</h3>
+                        <p class="text-xs text-slate-600 mt-2">미화 $5,000 상당 초과 시 또는 베트남 동 1,500만 동 초과 시 세관 신고 필수</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center text-lg font-bold mb-3"><i class="fa-solid fa-wine-bottle"></i></div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">주류 및 담배</h3>
+                        <p class="text-xs text-slate-600 mt-2">주류 20도 이상 1.5L / 궐련 담배 200개비(1보루) 면세 한도</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg font-bold mb-3"><i class="fa-solid fa-gift"></i></div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">기타 물품</h3>
+                        <p class="text-xs text-slate-600 mt-2">총액 1,000만 동(약 55만 원) 이하의 개인 휴대품 및 선물 면세</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: GRAB GUIDE (NEW!) -->
+        <section id="tab-grab" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold shadow-sm">
+                        <i class="fa-solid fa-taxi"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">베트남 필수 앱 '그랩(Grab)' 완벽 사용법</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">동남아시아 전역에서 쓰이는 우버(Uber) 같은 차량 호출 및 배달 슈퍼앱입니다.</p>
+                    </div>
+                </div>
+
+                <!-- Step Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">STEP 1</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-3 mb-2">한국에서 미리 설치 & 인증</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                출국 전 한국에서 미리 App Store나 Google Play에서 <strong>Grab</strong> 앱을 다운로드하고, 본인 명의 휴대폰 번호로 인증을 완료해 두세요. 해외 로밍 또는 현지 유심 장착 후에도 연동됩니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-emerald-700 font-medium">
+                            <i class="fa-solid fa-circle-check mr-1"></i> 해외 결제 가능한 신용/체크카드 등록 추천
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">STEP 2</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-3 mb-2">결제 수단 등록 (카드 vs 현금)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                앱 내 'Payment' 메뉴에서 트래블로그, 트래블월렛 또는 일반 해외 결제 카드를 미리 등록해 두면 매번 현금을 주고받을 필요 없어 매우 편리합니다. 카드가 없다면 <strong>Cash(현금)</strong> 선택 가능합니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> 카드 등록 시 환율 수수료 절감 효과
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">STEP 3</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-3 mb-2">차량 호출 및 탑승 (GrabCar)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                목적지를 검색하면 <strong>사전에 확정된 요금</strong>이 미리 표시됩니다. 기사와 흥정할 필요가 없으며, 요금이 투명합니다. 탑승 시 앱에 나오는 차량 번호판과 기사 얼굴을 꼭 확인하세요.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> 바가지 요금 걱정 없음
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grab Pro Tips Box -->
+                <div class="mt-8 bg-gradient-to-r from-emerald-900 to-slate-900 text-white p-6 rounded-2xl shadow-inner">
+                    <h3 class="font-bold text-sm text-emerald-300 uppercase tracking-wider mb-3 flex items-center">
+                        <i class="fa-solid fa-star mr-2"></i> 그랩 이용 핵심 꿀팁 & 주의사항
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-200">
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                            <strong class="text-white block mb-1">🚗 다양한 서비스 종류</strong>
+                            일반 승용차는 <strong>GrabCar</strong>, 오토바이는 <strong>GrabBike</strong> (위험할 수 있으니 관광객은 주로 Car 이용), 음식 배달은 <strong>GrabFood</strong>를 선택하세요.
+                        </div>
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                            <strong class="text-white block mb-1">📍 공항 탑승 위치 주의</strong>
+                            다낭, 나트랑 등 공항에서 그랩을 탈 때 공항 게이트 바로 앞은 호객꾼이 많거나 지정 구역이 아닐 수 있습니다. 앱에서 지정해 주는 <strong>Grab Pick-up Zone(승차 구역)</strong>으로 이동해 탑승하세요.
+                        </div>
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                            <strong class="text-white block mb-1">💵 현금 결제 시 잔돈 확인</strong>
+                            현금(Cash)으로 결제할 때 기사무리가 "잔돈이 없다"며 팁을 요구하거나 잔돈을 덜 주는 경우가 있으니 <strong>소액권(1만동, 2만동, 5만동)</strong>을 미리 준비하는 것이 좋습니다.
+                        </div>
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                            <strong class="text-white block mb-1">💬 채팅 번역 기능 활용</strong>
+                            기사와 소통이 안 될 때 앱 내 채팅 기능을 사용하면 자동으로 베트남어로 번역되어 전달됩니다. "I'm coming in 1 minute" 등을 편하게 전송할 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: FAQ -->
+        <section id="tab-faq" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center">
+                    <i class="fa-solid fa-circle-question text-red-600 mr-2.5"></i>
+                    베트남 입국 관련 자주 묻는 질문 (FAQ)
+                </h2>
+                <div class="space-y-3 mt-4">
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(1)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 flex justify-between items-center transition-colors">
+                            <span class="font-bold text-sm text-slate-800">Q1. 기내에서 종이 입국신고서를 나눠주지 않는데 정상인가요?</span>
+                            <i id="faq-icon-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-1" class="hidden p-4 bg-white text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            네, 맞습니다! 현재 베트남은 일반 외국인 관광객에 대한 종이 입국신고서 제출 절차를 대부분 면제했습니다. 45일 이하 무비자 입국자의 경우 여권과 항공권만 있으면 바로 입국심사를 받으실 수 있습니다.
+                        </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(2)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 flex justify-between items-center transition-colors">
+                            <span class="font-bold text-sm text-slate-800">Q2. 여권 만료일이 5개월 남았는데 입국이 되나요?</span>
+                            <i id="faq-icon-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-2" class="hidden p-4 bg-white text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <strong>절대 불가능합니다.</strong> 베트남 무비자 입국 시 여권 잔여 유효기간은 최소 <strong>6개월 이상</strong> 남아있어야 합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <p class="text-slate-300 font-semibold">베트남 여행자용 통합 입국 및 편의 앱 가이드</p>
+            <p class="text-slate-500 max-w-2xl mx-auto">
+                본 웹페이지의 정보는 참고용이며, 현지 상황이나 정책 변경에 따라 변동될 수 있습니다.
+            </p>
+            <p class="text-slate-600">© 2026 Vietnam Travel Complete Guide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const fieldTips = {
+            fullname: { title: "1. Full Name (영문 성명)", desc: "여권 표지와 동일한 영문 성명을 **모두 대문자(ALL CAPS)**로 기재합니다.", example: "HONG GILDONG" },
+            gender: { title: "2. Gender (성별)", desc: "남성은 MALE, 여성은 FEMALE을 선택합니다.", example: "MALE / FEMALE" },
+            dob: { title: "3. Date of Birth (생년월일)", desc: "일/월/년(DD/MM/YYYY) 순서로 입력합니다.", example: "12/03/1995" },
+            nationality: { title: "4. Nationality (국적)", desc: "대한민국 국적자의 경우 REPUBLIC OF KOREA를 기재합니다.", example: "REPUBLIC OF KOREA" },
+            passport: { title: "5. Passport No. (여권 번호)", desc: "여권 상단 우측에 기재된 여권번호 알파벳과 숫자를 입력합니다.", example: "M12345678" },
+            flight: { title: "6. Flight / Vessel No. (항공 편명)", desc: "탑승권상의 항공편명을 기재합니다.", example: "VN415, VJ881" },
+            port: { title: "7. Port of Entry (입국 공항)", desc: "도착하는 베트남 현지 공항을 선택합니다.", example: "Da Nang International Airport" },
+            purpose: { title: "8. Purpose of Entry (입국 목적)", desc: "일반 여행객은 TOURISM을 선택합니다.", example: "TOURISM" },
+            duration: { title: "9. Duration of Stay (체류 기간)", desc: "체류 일수를 기재합니다.", example: "5 DAYS" },
+            address: { title: "10. Address in Vietnam (체류할 숙소 주소)", desc: "첫날 숙박할 호텔명 및 영문 도시명을 입력합니다.", example: "HYATT REGENCY DANANG RESORT, DA NANG" },
+            phone: { title: "11. Contact Phone (연락처)", desc: "국가번호 +82를 포함한 연락처를 기재합니다.", example: "+82 10-1234-5678" }
+        };
+
+        function showTip(fieldType) {
+            const tipData = fieldTips[fieldType];
+            if (!tipData) return;
+            document.getElementById('tip-title').innerText = tipData.title;
+            document.getElementById('tip-desc').innerText = tipData.desc;
+            const exBox = document.getElementById('tip-example');
+            const exText = document.getElementById('tip-example-text');
+            if (tipData.example) {
+                exText.innerText = tipData.example;
+                exBox.classList.remove('hidden');
+            } else {
+                exBox.classList.add('hidden');
+            }
+        }
+
+        const inputs = [
+            { id: 'input-fullname', summaryId: 'summary-name' },
+            { id: 'input-dob', summaryId: 'summary-dob' },
+            { id: 'input-passport', summaryId: 'summary-passport' },
+            { id: 'input-flight', summaryId: 'summary-flight' },
+            { id: 'input-address', summaryId: 'summary-address' }
+        ];
+
+        inputs.forEach(item => {
+            const el = document.getElementById(item.id);
+            if (el) {
+                el.addEventListener('input', (e) => {
+                    const val = e.target.value.trim();
+                    document.getElementById(item.summaryId).innerText = val !== '' ? val : '미입력';
+                });
+            }
+        });
+
+        function switchTab(tabName) {
+            const tabs = ['form', 'visa', 'customs', 'grab', 'faq'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                const mBtn = document.getElementById(`m-nav-${t}`);
+
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    if (btn) btn.className = "px-3 py-2 rounded-lg text-xs font-medium transition-colors bg-red-600 text-white";
+                    if (mBtn) mBtn.className = "px-2.5 py-1.5 rounded-md whitespace-nowrap bg-red-600 text-white font-medium";
+                } else {
+                    sec.classList.add('hidden');
+                    if (btn) btn.className = "px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors";
+                    if (mBtn) mBtn.className = "px-2.5 py-1.5 rounded-md whitespace-nowrap text-slate-300";
+                }
+            });
+        }
+
+        function fillSampleData() {
+            document.getElementById('input-fullname').value = "KIM MINSOO";
+            document.getElementById('input-gender').value = "MALE";
+            document.getElementById('input-dob').value = "24/11/1988";
+            document.getElementById('input-nationality').value = "REPUBLIC OF KOREA";
+            document.getElementById('input-passport').value = "M876A5432";
+            document.getElementById('input-flight').value = "VN415";
+            document.getElementById('input-port').value = "DANANG";
+            document.getElementById('input-purpose').value = "TOURISM";
+            document.getElementById('input-duration').value = "5 DAYS";
+            document.getElementById('input-address').value = "HYATT REGENCY DANANG RESORT, DA NANG";
+            document.getElementById('input-phone').value = "+82 10-9876-5432";
+
+            inputs.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (el) el.dispatchEvent(new Event('input'));
+            });
+            showTip('fullname');
+        }
+
+        function resetForm() {
+            document.getElementById('declarationForm').reset();
+            inputs.forEach(item => {
+                document.getElementById(item.summaryId).innerText = '미입력';
+            });
+            document.getElementById('tip-title').innerText = "항목을 선택해 주세요";
+            document.getElementById('tip-desc').innerText = "왼쪽 양식에서 작성하고자 하는 입력칸을 클릭하시면 해당 항목의 정확한 번역과 주의해야 할 작성 가이드가 여기에 표시됩니다.";
+            document.getElementById('tip-example').classList.add('hidden');
+        }
+
+        function validateFormPreview() {
+            const name = document.getElementById('input-fullname').value.trim();
+            const passport = document.getElementById('input-passport').value.trim();
+            if (!name || !passport) {
+                alert("성명과 여권번호를 작성해보신 후 검토해 주세요!");
+                return;
+            }
+            alert(`[검토 완료]\n성명: ${name}\n여권번호: ${passport}\n\n영문 대문자 표기와 작성 형식이 올바르게 입력되었습니다.`);
+        }
+
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
