@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>베트남 다낭 & 호이안 스마트 여행 가이드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS & JS for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        danang: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                        },
+                        coral: {
+                            500: '#ff6b6b',
+                            600: '#ee5253',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & map marker styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 0.75rem;
+            padding: 0.25rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .marker-pin {
+            width: 32px;
+            height: 32px;
+            border-radius: 50% 50% 50% 0;
+            position: absolute;
+            transform: rotate(-45deg);
+            left: 50%;
+            top: 50%;
+            margin: -20px 0 0 -16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .marker-pin::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            margin: 8px 0 0 8px;
+            background: #fff;
+            position: absolute;
+            border-radius: 50%;
+        }
+        .marker-custom-number {
+            transform: rotate(45deg);
+            z-index: 10;
+            font-size: 11px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+    <!-- Header / Navigation Banner -->
+    <header class="bg-gradient-to-r from-danang-700 via-danang-600 to-teal-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchMainTab('timeline')">
+                    <span class="text-2xl">🇻🇳</span>
+                    <div>
+                        <h1 class="font-bold text-lg sm:text-xl tracking-tight leading-none">다낭 & 호이안 스마트 가이드</h1>
+                        <p class="text-xs text-teal-200 mt-0.5 hidden sm:block">일정 타임라인 • 동선 지도 • 맛집 • 마사지 • 쇼핑 정보</p>
+                    </div>
+                </div>
+
+                <!-- Currency Quick Widget -->
+                <div class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20 text-xs hidden md:flex items-center space-x-2">
+                    <i class="fa-solid fa-calculator text-amber-300"></i>
+                    <span>환율 가이드: <strong class="text-amber-200">100,000 VND</strong> ≈ <strong class="text-amber-200">약 5,500원</strong> (VND ÷ 20)</span>
+                </div>
+            </div>
+
+            <!-- Main Menu Tabs -->
+            <nav class="flex space-x-1 sm:space-x-4 border-t border-teal-600/50 overflow-x-auto py-2 no-scrollbar">
+                <button id="tab-btn-timeline" onclick="switchMainTab('timeline')" class="main-tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white text-danang-800 shadow">
+                    <i class="fa-solid fa-map-location-dot mr-1.5"></i>일정 & 동선 지도
+                </button>
+                <button id="tab-btn-gourmet" onclick="switchMainTab('gourmet')" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap hover:bg-white/10 text-teal-100">
+                    <i class="fa-solid fa-utensils mr-1.5"></i>맛집 & 카페
+                </button>
+                <button id="tab-btn-massage" onclick="switchMainTab('massage')" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap hover:bg-white/10 text-teal-100">
+                    <i class="fa-solid fa-spa mr-1.5"></i>마사지 & 스파
+                </button>
+                <button id="tab-btn-shopping" onclick="switchMainTab('shopping')" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap hover:bg-white/10 text-teal-100">
+                    <i class="fa-solid fa-bag-shopping mr-1.5"></i>쇼핑 리스트
+                </button>
+                <button id="tab-btn-prep" onclick="switchMainTab('prep')" class="main-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap hover:bg-white/10 text-teal-100">
+                    <i class="fa-solid fa-clipboard-check mr-1.5"></i>준비물 & 팁
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+        <!-- ================= PAGE 1: TIMELINE & MAP VIEW ================= -->
+        <section id="view-timeline" class="main-view block">
+            <!-- Day Selector Bar -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center space-x-1 sm:space-x-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+                    <button onclick="filterDay(0)" id="day-btn-0" class="day-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-danang-600 text-white shadow">
+                        전체 일정
+                    </button>
+                    <button onclick="filterDay(1)" id="day-btn-1" class="day-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        1일차 (시내/야시장)
+                    </button>
+                    <button onclick="filterDay(2)" id="day-btn-2" class="day-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        2일차 (바나힐/해변)
+                    </button>
+                    <button onclick="filterDay(3)" id="day-btn-3" class="day-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        3일차 (호이안 고도시)
+                    </button>
+                    <button onclick="filterDay(4)" id="day-btn-4" class="day-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        4일차 (쇼핑/귀국)
+                    </button>
+                </div>
+                <div class="text-xs text-slate-500 hidden lg:block">
+                    <i class="fa-solid fa-circle-info text-danang-600 mr-1"></i>카드 클릭 시 지도 위치 이동 / 지도 마커 클릭 시 정보 표시
+                </div>
+            </div>
+
+            <!-- Split View Layout: Map + Timeline -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                
+                <!-- Interactive Map Container -->
+                <div class="lg:col-span-6 xl:col-span-7 order-1 lg:order-2">
+                    <div class="sticky top-24 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-700">
+                            <span><i class="fa-solid fa-map-marked-alt text-danang-600 mr-1.5"></i>동선 이동 경로 (Leaflet Map)</span>
+                            <span id="current-day-label" class="bg-danang-100 text-danang-800 px-2 py-0.5 rounded text-xs">전체 4일 동선</span>
+                        </div>
+                        <!-- Leaflet Canvas -->
+                        <div id="map" class="w-full h-[380px] sm:h-[480px] lg:h-[calc(100vh-220px)] bg-slate-200 z-10"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline List Container -->
+                <div class="lg:col-span-6 xl:col-span-5 order-2 lg:order-1 space-y-4">
+                    <div id="timeline-cards-container" class="space-y-4">
+                        <!-- Cards dynamically rendered via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: GOURMET / RESTAURANTS ================= -->
+        <section id="view-gourmet" class="main-view hidden">
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                            <i class="fa-solid fa-utensils text-coral-500 mr-2.5"></i>다낭 & 호이안 추천 맛집 리스트
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">현지 대표 음식점부터 필수 카페, 해산물 전문점 모음</p>
+                    </div>
+                    <!-- Filter Buttons -->
+                    <div class="flex items-center space-x-2 text-xs">
+                        <button onclick="filterGourmet('all')" id="gourmet-filter-all" class="gourmet-filter-btn active px-3 py-1.5 rounded-lg font-bold bg-danang-600 text-white">전체</button>
+                        <button onclick="filterGourmet('included')" id="gourmet-filter-included" class="gourmet-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">일정 포함만</button>
+                    </div>
+                </div>
+
+                <!-- Gourmet Grid Container -->
+                <div id="gourmet-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: MASSAGE & SPA ================= -->
+        <section id="view-massage" class="main-view hidden">
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                            <i class="fa-solid fa-spa text-teal-600 mr-2.5"></i>마사지 & 스파 추천 리스트
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">여행 피로를 풀어줄 평가 우수 스파 샵 정보 및 팁</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs">
+                        <button onclick="filterMassage('all')" id="massage-filter-all" class="massage-filter-btn active px-3 py-1.5 rounded-lg font-bold bg-danang-600 text-white">전체</button>
+                        <button onclick="filterMassage('included')" id="massage-filter-included" class="massage-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">일정 포함만</button>
+                    </div>
+                </div>
+
+                <!-- Massage Grid Container -->
+                <div id="massage-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: SHOPPING LIST ================= -->
+        <section id="view-shopping" class="main-view hidden">
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                            <i class="fa-solid fa-bag-shopping text-amber-500 mr-2.5"></i>다낭 쇼핑 필수 리스트
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">한시장 및 롯데마트 필수 구매 아이템 체크리스트</p>
+                    </div>
+                    <div class="text-xs text-slate-500 bg-amber-50 text-amber-800 px-3 py-1.5 rounded-lg border border-amber-200">
+                        <i class="fa-solid fa-check-circle mr-1"></i>체크박스를 눌러 구매 완료 표시 가능
+                    </div>
+                </div>
+
+                <!-- Shopping List Grid -->
+                <div id="shopping-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: PRE-TRIP CHECKLIST & TIPS ================= -->
+        <section id="view-prep" class="main-view hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Checklist Column -->
+                <div class="lg:col-span-2 bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center mb-4 border-b pb-3">
+                        <i class="fa-solid fa-clipboard-check text-indigo-600 mr-2.5"></i>출국 전 사전 준비물 체크리스트
+                    </h2>
+                    <div id="prep-checklist-container" class="space-y-3">
+                        <!-- Dynamic rendering -->
+                    </div>
+                </div>
+
+                <!-- Travel Tips Column -->
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-br from-danang-700 to-teal-900 text-white p-5 rounded-xl shadow-sm">
+                        <h3 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa-solid fa-lightbulb text-amber-300 mr-2"></i>다낭 여행 핵심 꿀팁
+                        </h3>
+                        <ul class="text-xs sm:text-sm space-y-2.5 text-teal-50">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-bolt text-amber-300 mt-1 mr-2 text-xs"></i>
+                                <span><strong>Grab(그랩) 앱:</strong> 한국에서 미리 신용카드를 등록하고 이동 전 예상 금액을 확인하세요.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-bolt text-amber-300 mt-1 mr-2 text-xs"></i>
+                                <span><strong>환전 팁:</strong> 100달러 신권(훼손 없는 정권)으로 가져가 한시장 인근 금은방(하탐 금은방 등)에서 동으로 환전이 가장 유리합니다.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-bolt text-amber-300 mt-1 mr-2 text-xs"></i>
+                                <span><strong>한시장 흥정 법칙:</strong> 제시 가격의 50~60% 선부터 흥정을 시작하세요.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-bolt text-amber-300 mt-1 mr-2 text-xs"></i>
+                                <span><strong>물 조심:</strong> 샤워기 필터를 필수 지참하고 식수는 되도록 삼다수나 브랜드 생수를 구매하세요.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Calculator Widget -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center">
+                            <i class="fa-solid fa-coins text-amber-500 mr-2"></i>실시간 금액 변환기 (VND ➔ KRW)
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-500 block mb-1">베트남 동 (VND)</label>
+                                <input type="number" id="calc-vnd" placeholder="예: 200000" oninput="convertCurrency('vnd')" class="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-danang-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-500 block mb-1">한화 예상 (KRW)</label>
+                                <input type="number" id="calc-krw" placeholder="예: 11000" oninput="convertCurrency('krw')" class="w-full px-3 py-2 border rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-danang-500 outline-none">
+                            </div>
+                            <p class="text-[11px] text-slate-400">※ 계산 공식: VND ÷ 20 (약 100,000 VND = 5,500 KRW 기준)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-xs py-6 mt-12 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p>🇻🇳 다낭 & 호이안 스마트 여행 타임라인 가이드</p>
+            <p class="text-slate-500">본 웹페이지는 구글지도 동선 연동 및 맞춤형 여행 관리를 위해 제작되었습니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* Comprehensive Da Nang Travel Data Dataset */
+        const travelData = {
+            // Timeline Data
+            timeline: [
+                // Day 1
+                {
+                    id: "d1-1",
+                    day: 1,
+                    time: "10:30",
+                    title: "다낭 국제공항 도착 & 환전/eSIM",
+                    category: "교통/수속",
+                    lat: 16.0538,
+                    lng: 108.2022,
+                    desc: "입국 수속 후 공항 출구 환전소에서 100달러 일부 환전 및 eSIM 등록. Grab 앱으로 숙소 이동.",
+                    cost: "택시비 약 80,000 VND",
+                    gmaps: "https://maps.google.com/?q=Da+Nang+International+Airport",
+                    icon: "fa-plane-arrival",
+                    color: "#0d9488"
+                },
+                {
+                    id: "d1-2",
+                    day: 1,
+                    time: "12:00",
+                    title: "마담란 (Madame Lan) 점심 식사",
+                    category: "맛집",
+                    lat: 16.0792,
+                    lng: 108.2238,
+                    desc: "다낭 전통 강변 레스토랑. 반세오, 분짜, 모닝글로리 추천.",
+                    cost: "2인 기준 약 350,000 VND",
+                    gmaps: "https://maps.google.com/?q=Madame+Lan+Da+Nang",
+                    icon: "fa-utensils",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-madamelan"
+                },
+                {
+                    id: "d1-3",
+                    day: 1,
+                    time: "13:30",
+                    title: "다낭 핑크성당 (대성당) & 한시장 쇼핑",
+                    category: "관광/쇼핑",
+                    lat: 16.0667,
+                    lng: 108.2239,
+                    desc: "분홍빛 아기자기한 다낭 대성당 포토존 사진 촬영 후 한시장에서 아오자이, 라탄백, 망고 구매.",
+                    cost: "입장료 무료",
+                    gmaps: "https://maps.google.com/?q=Da+Nang+Cathedral",
+                    icon: "fa-camera",
+                    color: "#f59e0b",
+                    refType: "shopping",
+                    refId: "s-hanmarket"
+                },
+                {
+                    id: "d1-4",
+                    day: 1,
+                    time: "15:30",
+                    title: "콩카페 1호점 (Cong Caphe)",
+                    category: "카페",
+                    lat: 16.0681,
+                    lng: 108.2248,
+                    desc: "한강변 뷰가 보이는 빈티지 카페. 대표 시그니처 코코넛 스무디 커피 즐기기.",
+                    cost: "음료 잔당 약 55,000 VND",
+                    gmaps: "https://maps.google.com/?q=Cong+Caphe+1+Han+River+Da+Nang",
+                    icon: "fa-mug-hot",
+                    color: "#8b5cf6",
+                    refType: "gourmet",
+                    refId: "g-congcaphe"
+                },
+                {
+                    id: "d1-5",
+                    day: 1,
+                    time: "17:00",
+                    title: "허벌 스파 (Herbal Spa) 힐링 마사지",
+                    category: "마사지",
+                    lat: 16.0645,
+                    lng: 108.2428,
+                    desc: "다낭 대표 웰니스 스파. 시그니처 시아추/아로마 오일 전신 마사지로 피로 해소.",
+                    cost: "90분 약 600,000 VND",
+                    gmaps: "https://maps.google.com/?q=Herbal+Spa+Da+Nang",
+                    icon: "fa-spa",
+                    color: "#10b981",
+                    refType: "massage",
+                    refId: "m-herbal"
+                },
+                {
+                    id: "d1-6",
+                    day: 1,
+                    time: "19:00",
+                    title: "목해산물 (Moc Seafood) 저녁 식사",
+                    category: "맛집",
+                    lat: 16.0601,
+                    lng: 108.2439,
+                    desc: "한국인 만족도 최상 해산물 전문점. 치즈 가리비 구이, 칠리 크랩, 계란 볶음밥 필수.",
+                    cost: "2인 기준 약 700,000 VND",
+                    gmaps: "https://maps.google.com/?q=Moc+Seafood+Da+Nang",
+                    icon: "fa-utensils",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-mocseafood"
+                },
+                {
+                    id: "d1-7",
+                    day: 1,
+                    time: "20:30",
+                    title: "선짜 야시장 & 용다리 야경 탐방",
+                    category: "관광",
+                    lat: 16.0612,
+                    lng: 108.2285,
+                    desc: "용다리 근처 밤거리 산책, 길거리 야식 및 기념품 구경. (주말 21시 용다리 불/물쇼 감상 가능)",
+                    cost: "자유 소비",
+                    gmaps: "https://maps.google.com/?q=Son+Tra+Night+Market",
+                    icon: "fa-moon",
+                    color: "#6366f1"
+                },
+
+                // Day 2
+                {
+                    id: "d2-1",
+                    day: 2,
+                    time: "08:30",
+                    title: "바나힐 (Ba Na Hills) 테마파크 투어",
+                    category: "관광",
+                    lat: 15.9988,
+                    lng: 107.9880,
+                    desc: "세계에서 가장 긴 케이블카 탑승 후 골든브릿지(손바닥 다리) 및 프랑스 마을 탐방.",
+                    cost: "입장권 약 900,000 VND",
+                    gmaps: "https://maps.google.com/?q=Sun+World+Ba+Na+Hills",
+                    icon: "fa-mountain",
+                    color: "#0d9488"
+                },
+                {
+                    id: "d2-2",
+                    day: 2,
+                    time: "13:00",
+                    title: "바나힐 아라방 뷔페 점심",
+                    category: "맛집",
+                    lat: 15.9961,
+                    lng: 107.9871,
+                    desc: "바나힐 내 위치한 대형 다국적 뷔페. 현지식 및 양식 포함 다양.",
+                    cost: "입장권 패키지 포함 또는 별도 약 350,000 VND",
+                    gmaps: "https://maps.google.com/?q=Arapang+Restaurant+Bana+Hills",
+                    icon: "fa-utensils",
+                    color: "#ee5253"
+                },
+                {
+                    id: "d2-3",
+                    day: 2,
+                    time: "16:00",
+                    title: "미케 비치 (My Khe Beach) 해변 산책",
+                    category: "휴양",
+                    lat: 16.0544,
+                    lng: 108.2473,
+                    desc: "세계 6대 해변 중 하나. 시원한 바닷바람 받으며 카페 휴식 및 오션뷰 라이프.",
+                    cost: "무료",
+                    gmaps: "https://maps.google.com/?q=My+Khe+Beach+Da+Nang",
+                    icon: "fa-umbrella-beach",
+                    color: "#0284c7"
+                },
+                {
+                    id: "d2-4",
+                    day: 2,
+                    time: "18:00",
+                    title: "아지트 스파 (Azit Spa) 마사지",
+                    category: "마사지",
+                    lat: 16.0615,
+                    lng: 108.2430,
+                    desc: "깔끔한 시설과 샤워실을 갖춘 한인 선호 1위 스파. 핫스톤 마사지 추천.",
+                    cost: "90분 약 650,000 VND",
+                    gmaps: "https://maps.google.com/?q=Azit+Spa+Da+Nang",
+                    icon: "fa-spa",
+                    color: "#10b981",
+                    refType: "massage",
+                    refId: "m-azit"
+                },
+                {
+                    id: "d2-5",
+                    day: 2,
+                    time: "20:00",
+                    title: "피자포피스 (Pizza 4P's Indochina)",
+                    category: "맛집",
+                    lat: 16.0682,
+                    lng: 108.2241,
+                    desc: "베트남 최고의 화덕 피자 맛집. 부라타 치즈 피자와 크랩 파스타 강추.",
+                    cost: "2인 기준 약 500,000 VND",
+                    gmaps: "https://maps.google.com/?q=Pizza+4Ps+Indochina+Da+Nang",
+                    icon: "fa-pizza-slice",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-pizza4ps"
+                },
+
+                // Day 3
+                {
+                    id: "d3-1",
+                    day: 3,
+                    time: "10:00",
+                    title: "오행산 (마블마운틴 / Marble Mountain)",
+                    category: "관광",
+                    lat: 16.0028,
+                    lng: 108.2636,
+                    desc: "대리석으로 이루어진 5개 봉우리. 엘리베이터 이용 동굴 및 사찰 관람.",
+                    cost: "입장료 약 40,000 VND + 엘리베이터 15,000 VND",
+                    gmaps: "https://maps.google.com/?q=Marble+Mountains+Da+Nang",
+                    icon: "fa-monument",
+                    color: "#0d9488"
+                },
+                {
+                    id: "d3-2",
+                    day: 3,
+                    time: "12:30",
+                    title: "안방비치 라플라주 (La Plage) 점심",
+                    category: "맛집",
+                    lat: 15.9125,
+                    lng: 108.3392,
+                    desc: "호이안 안방비치 오션뷰 비치클럽. 가리비 구이와 오징어 튀김, 시원한 맥주.",
+                    cost: "2인 기준 약 400,000 VND",
+                    gmaps: "https://maps.google.com/?q=La+Plage+An+Bang+Beach",
+                    icon: "fa-wine-glass",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-laplage"
+                },
+                {
+                    id: "d3-3",
+                    day: 3,
+                    time: "15:00",
+                    title: "호이안 올드타운 (Old Town) & 내원교",
+                    category: "관광",
+                    lat: 15.8771,
+                    lng: 108.3275,
+                    desc: "유네스코 세계문화유산 노란빛 고도시 산책, 예쁜 카페 및 등불 거리 감상.",
+                    cost: "통합 통합권 약 120,000 VND",
+                    gmaps: "https://maps.google.com/?q=Hoi+An+Ancient+Town",
+                    icon: "fa-landmark",
+                    color: "#f59e0b"
+                },
+                {
+                    id: "d3-4",
+                    day: 3,
+                    time: "17:30",
+                    title: "반미프엉 (Banh Mi Phuong)",
+                    category: "맛집",
+                    lat: 15.8788,
+                    lng: 108.3323,
+                    desc: "세계적인 셰프 안소니 부르댕도 극찬한 베트남 3대 반미 전문점.",
+                    cost: "개당 약 35,000 VND",
+                    gmaps: "https://maps.google.com/?q=Banh+Mi+Phuong+Hoi+An",
+                    icon: "fa-bread-slice",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-banhmi"
+                },
+                {
+                    id: "d3-5",
+                    day: 3,
+                    time: "19:00",
+                    title: "호이안 투본강 나룻배 소원등 배 체험",
+                    category: "관광",
+                    lat: 15.8762,
+                    lng: 108.3283,
+                    desc: "투본강 위에서 소원등을 띄우며 야경 즐기기. 정찰제 매표소 이용 권장.",
+                    cost: "배 탑승 (2인) 약 150,000 VND + 소원등 20,000 VND",
+                    gmaps: "https://maps.google.com/?q=Hoi+An+Night+Market",
+                    icon: "fa-lightbulb",
+                    color: "#8b5cf6"
+                },
+
+                // Day 4
+                {
+                    id: "d4-1",
+                    day: 4,
+                    time: "10:30",
+                    title: "포홍 (Pho Hong) 쌀국수 아침/점심",
+                    category: "맛집",
+                    lat: 16.0748,
+                    lng: 108.2235,
+                    desc: "다낭 현지인 및 여행객 최애 쌀국수집. 소고기 쌀국수(Pho Bo) 및 스프링롤.",
+                    cost: "그릇당 약 60,000 VND",
+                    gmaps: "https://maps.google.com/?q=Pho+Hong+Da+Nang",
+                    icon: "fa-bowl-food",
+                    color: "#ee5253",
+                    refType: "gourmet",
+                    refId: "g-phohong"
+                },
+                {
+                    id: "d4-2",
+                    day: 4,
+                    time: "12:00",
+                    title: "롯데마트 다낭점 쇼핑 & 기념품 구매",
+                    category: "쇼핑",
+                    lat: 16.0362,
+                    lng: 108.2268,
+                    desc: "귀국 전 커피, 망고 푸딩, 견과류, 소스류 대량 구매. 짐 보관 서비스 활용.",
+                    cost: "구매 금액별 다름",
+                    gmaps: "https://maps.google.com/?q=Lotte+Mart+Da+Nang",
+                    icon: "fa-cart-shopping",
+                    color: "#f59e0b",
+                    refType: "shopping",
+                    refId: "s-lottemart"
+                },
+                {
+                    id: "d4-3",
+                    day: 4,
+                    time: "15:00",
+                    title: "빌라드 스파 (Villa de Spa) 마무리 마사지",
+                    category: "마사지",
+                    lat: 16.0385,
+                    lng: 108.2411,
+                    desc: "공항 가기 전 고급스러운 스파에서 힐링 후 샤워 서비스 이용.",
+                    cost: "90분 약 700,000 VND",
+                    gmaps: "https://maps.google.com/?q=Villa+de+Spa+Da+Nang",
+                    icon: "fa-spa",
+                    color: "#10b981",
+                    refType: "massage",
+                    refId: "m-villade"
+                },
+                {
+                    id: "d4-4",
+                    day: 4,
+                    time: "18:00",
+                    title: "다낭 국제공항 이동 및 출국 준비",
+                    category: "교통",
+                    lat: 16.0538,
+                    lng: 108.2022,
+                    desc: "Grab 택시 탑승하여 공항 이동. 귀국 수속 진행.",
+                    cost: "택시비 약 90,000 VND",
+                    gmaps: "https://maps.google.com/?q=Da+Nang+International+Airport",
+                    icon: "fa-plane-departure",
+                    color: "#0d9488"
+                }
+            ],
+
+            // Gourmet Restaurants List
+            gourmet: [
+                {
+                    id: "g-mocseafood",
+                    name: "목해산물 (Moc Seafood)",
+                    type: "해산물 전문점",
+                    inTimeline: true,
+                    timelineRef: "1일차 19:00",
+                    address: "26 Tô Hiến Thành, Phước Mỹ, Sơn Trà, Đà Nẵng",
+                    desc: "한국어 메뉴판 완비, 수조에서 직접 고르는 신선한 크랩, 가리비, 새우 요리 전문점.",
+                    menu: "치즈가리비구이, 칠리그랩, 계란볶음밥",
+                    gmaps: "https://maps.google.com/?q=Moc+Seafood+Da+Nang"
+                },
+                {
+                    id: "g-madamelan",
+                    name: "마담란 (Madame Lan)",
+                    type: "베트남 정통 가정식",
+                    inTimeline: true,
+                    timelineRef: "1일차 12:00",
+                    address: "04 Bạch Đằng, Thạch Thang, Hải Châu, Đà Nẵng",
+                    desc: "한강변에 위치한 고풍스러운 분위기의 초대형 베트남 레스토랑.",
+                    menu: "반세오, 분짜, 스프링롤, 모닝글로리",
+                    gmaps: "https://maps.google.com/?q=Madame+Lan+Da+Nang"
+                },
+                {
+                    id: "g-phohong",
+                    name: "포홍 (Pho Hong)",
+                    type: "쌀국수 전문점",
+                    inTimeline: true,
+                    timelineRef: "4일차 10:30",
+                    address: "118 Lý Tự Trọng, Thanh Bình, Hải Châu, Đà Nẵng",
+                    desc: "깔끔하고 시원한 소고기 육수가 일품인 다낭 최고 인기 쌀국수 맛집.",
+                    menu: "소고기 쌀국수 (Pho Bo), 짜조 (튀김만두)",
+                    gmaps: "https://maps.google.com/?q=Pho+Hong+Da+Nang"
+                },
+                {
+                    id: "g-pizza4ps",
+                    name: "피자포피스 (Pizza 4P's)",
+                    type: "이탈리안/퓨전 화덕피자",
+                    inTimeline: true,
+                    timelineRef: "2일차 20:00",
+                    address: "74 Bạch Đằng, Hải Châu 1, Hải Châu, Đà Nẵng",
+                    desc: "자체 치즈 공방을 운영하는 고품격 수제 치즈 화덕 피자 전문점.",
+                    menu: "부라타 치즈 피자, 게살 크림 파스타",
+                    gmaps: "https://maps.google.com/?q=Pizza+4Ps+Indochina+Da+Nang"
+                },
+                {
+                    id: "g-banhmi",
+                    name: "반미프엉 (Banh Mi Phuong)",
+                    type: "반미 스낵",
+                    inTimeline: true,
+                    timelineRef: "3일차 17:30",
+                    address: "2B Phan Châu Trinh, Cẩm Châu, Hội An",
+                    desc: "호이안 고도시 필수 코스. 바삭한 바게트 속 바비큐 고기와 특제 소스.",
+                    menu: "모둠 반미 (Mixed Banh Mi)",
+                    gmaps: "https://maps.google.com/?q=Banh+Mi+Phuong+Hoi+An"
+                },
+                {
+                    id: "g-congcaphe",
+                    name: "콩카페 1호점 (Cong Caphe)",
+                    type: "카페/디저트",
+                    inTimeline: true,
+                    timelineRef: "1일차 15:30",
+                    address: "98B Bạch Đằng, Hải Châu 1, Hải Châu, Đà Nẵng",
+                    desc: "레트로 빈티지 감성의 베트남 대표 카페 브랜드.",
+                    menu: "코코넛 스무디 커피, 연유 커피 (카페 쓰어다)",
+                    gmaps: "https://maps.google.com/?q=Cong+Caphe+1+Han+River+Da+Nang"
+                },
+                {
+                    id: "g-laplage",
+                    name: "라플라주 (La Plage)",
+                    type: "비치 바 & 해산물",
+                    inTimeline: true,
+                    timelineRef: "3일차 12:30",
+                    address: "An Bang Beach, Cẩm An, Hội An",
+                    desc: "안방비치 모래사장 바로 앞 오션뷰 레스토랑.",
+                    menu: "가리비 마늘구이, 오징어 튀김, 칵테일",
+                    gmaps: "https://maps.google.com/?q=La+Plage+An+Bang+Beach"
+                },
+                {
+                    id: "g-quanthienly",
+                    name: "븁티엔리 (Com Nieu Thien Ly)",
+                    type: "베트남 솥밥 가정식",
+                    inTimeline: false,
+                    timelineRef: "추천 맛집 (자유 일정용)",
+                    address: "다낭 시내 중심가",
+                    desc: "바삭한 솥밥 누룽지와 함께 먹는 베트남식 제육/갈비 볶음 요리.",
+                    menu: "돼지고기 솥밥, 토마토 다진고기 찌개",
+                    gmaps: "https://maps.google.com/?q=Com+Nieu+Da+Nang"
+                }
+            ],
+
+            // Massage & Spa List
+            massage: [
+                {
+                    id: "m-herbal",
+                    name: "허벌 스파 (Herbal Spa)",
+                    inTimeline: true,
+                    timelineRef: "1일차 17:00",
+                    address: "201 Dương Đình Nghệ, An Hải Bắc, Sơn Trà, Đà Nẵng",
+                    rating: "4.9 / 5.0",
+                    desc: "자연 친화적 아로마 핫스톤 마사지. 사전 픽업/샌딩 서비스 옵션 보유.",
+                    tip: "카카오톡 채널 사전 예약 필수 (할인 쿠폰 활용)",
+                    gmaps: "https://maps.google.com/?q=Herbal+Spa+Da+Nang"
+                },
+                {
+                    id: "m-azit",
+                    name: "아지트 스파 (Azit Spa)",
+                    inTimeline: true,
+                    timelineRef: "2일차 18:00",
+                    address: "16 Phạm Văn Đồng, An Hải Bắc, Sơn Trà, Đà Nẵng",
+                    rating: "4.8 / 5.0",
+                    desc: "네일샵, 짐 보관, 샤워 시설 완비. 한국인 매니저 상주로 소통 원활.",
+                    tip: "바나힐 투어 후 피로 풀기 최적 코스",
+                    gmaps: "https://maps.google.com/?q=Azit+Spa+Da+Nang"
+                },
+                {
+                    id: "m-villade",
+                    name: "빌라드 스파 (Villa de Spa)",
+                    inTimeline: true,
+                    timelineRef: "4일차 15:00",
+                    address: "롯데마트 다낭점 인근",
+                    rating: "4.9 / 5.0",
+                    desc: "고급스러운 리조트풍 인테리어. 귀국 전 짐 보관 및 샤워 시설 무료 이용.",
+                    tip: "롯데마트 쇼핑 후 바로 이동하기 용이",
+                    gmaps: "https://maps.google.com/?q=Villa+de+Spa+Da+Nang"
+                },
+                {
+                    id: "m-charm",
+                    name: "참스파 (Charm Spa Grand)",
+                    inTimeline: false,
+                    timelineRef: "추천 스파 (자유 일정용)",
+                    address: "36 Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng",
+                    rating: "4.7 / 5.0",
+                    desc: "대나무 마사지와 한방 족욕이 유명한 전통 스파.",
+                    tip: "다낭 시내 대성당 구경 후 방문 추천",
+                    gmaps: "https://maps.google.com/?q=Charm+Spa+Da+Nang"
+                }
+            ],
+
+            // Shopping Items List
+            shopping: [
+                {
+                    id: "s-1",
+                    name: "체리쉬 망고 푸딩 (Cherish Mango Jelly)",
+                    place: "한시장 / 롯데마트",
+                    priceVnd: "약 32,000 VND / 봉지",
+                    priceKrw: "약 1,800원",
+                    inTimeline: true,
+                    timelineRef: "4일차 롯데마트",
+                    desc: "달콤하고 쫀득한 베트남 최고 인기 망고 젤리."
+                },
+                {
+                    id: "s-2",
+                    name: "아치카페 코코넛 카푸치노 (Archcafe)",
+                    place: "롯데마트 / 빅씨마트",
+                    priceVnd: "약 65,000 VND / 상자",
+                    priceKrw: "약 3,500원",
+                    inTimeline: true,
+                    timelineRef: "4일차 롯데마트",
+                    desc: "부드럽고 고소한 코코넛향 믹스 커피."
+                },
+                {
+                    id: "s-3",
+                    name: "캐슈넛 & 마카다미아 (견과류)",
+                    place: "한시장 (껍질째 볶은 것)",
+                    priceVnd: "약 110,000 VND / 500g",
+                    priceKrw: "약 6,000원",
+                    inTimeline: true,
+                    timelineRef: "1일차 한시장",
+                    desc: "껍질째 짭짤하게 볶은 통 캐슈넛."
+                },
+                {
+                    id: "s-4",
+                    name: "라탄백 & 원피스 / 아오자이",
+                    place: "한시장 2층",
+                    priceVnd: "원피스 약 100,000 VND~",
+                    priceKrw: "약 5,500원~",
+                    inTimeline: true,
+                    timelineRef: "1일차 한시장",
+                    desc: "휴양지 감성의 아기자기한 라탄 가방과 맞춤 아오자이."
+                },
+                {
+                    id: "s-5",
+                    name: "탑젤리 (Mango Top Jelly)",
+                    place: "한시장",
+                    priceVnd: "약 25,000 VND / 봉지",
+                    priceKrw: "약 1,400원",
+                    inTimeline: true,
+                    timelineRef: "1일차 한시장",
+                    desc: "가성비 뛰어난 과일 젤리 (짝퉁 주의)."
+                },
+                {
+                    id: "s-6",
+                    name: "칠리소스 (Tuong Ot Cholimex)",
+                    place: "롯데마트",
+                    priceVnd: "약 12,000 VND / 병",
+                    priceKrw: "약 650원",
+                    inTimeline: true,
+                    timelineRef: "4일차 롯데마트",
+                    desc: "쌀국수나 튀김에 곁들여 먹는 베트남 국민 칠리소스."
+                }
+            ],
+
+            // Pre-trip Prep Checklist
+            prep: [
+                { id: "p1", title: "여권 유효기간 확인 (출국일 기준 6개월 이상 필수)", category: "서류" },
+                { id: "p2", title: "베트남 무비자 45일 확인 (장기 체류 시 E-VISA 준비)", category: "서류" },
+                { id: "p3", title: "Grab (그랩) 앱 설치 및 신용카드 사전 등록", category: "앱/결제" },
+                { id: "p4", title: "트래블로그 / 트래블월렛 카드 발급 & 수수료 무료 충전", category: "앱/결제" },
+                { id: "p5", title: "100달러 신권 지폐 준비 (현지 금은방 환전용)", category: "환전" },
+                { id: "p6", title: "eSIM 또는 포켓 와이파이 예약/수령", category: "통신" },
+                { id: "p7", title: "샤워기 필터 + 리필 필터 (수질 대비 필수)", category: "용품" },
+                { id: "p8", title: "동전 지갑 / 지폐 구분 지갑 (베트남 지폐 단위 혼동 방지)", category: "용품" },
+                { id: "p9", title: "비상약 (정장제, 지사제, 벌레퇴치제, 소화제)", category: "건강" },
+                { id: "p10", title: "마사지/투어 카카오톡 채널 사전 예약", category: "예약" }
+            ]
+        };
+
+        /* Global Map State Variables */
+        let map;
+        let markersGroup;
+        let routePolyline;
+        let currentDayFilter = 0; // 0: All, 1: Day1, 2: Day2, etc.
+
+        /* Initialize Page On Load */
+        window.onload = function() {
+            initMap();
+            renderTimelineCards(0);
+            renderGourmetGrid('all');
+            renderMassageGrid('all');
+            renderShoppingGrid();
+            renderPrepChecklist();
+            loadCheckedState();
+        };
+
+        /* Leaflet Map Initialization */
+        function initMap() {
+            // Default center: Da Nang City Center
+            map = L.map('map').setView([16.0544, 108.2300], 11);
+
+            // OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            markersGroup = L.layerGroup().addTo(map);
+            updateMapMarkers(0);
+        }
+
+        /* Update Map Markers and Connecting Route Polyline */
+        function updateMapMarkers(dayFilter) {
+            markersGroup.clearLayers();
+            if (routePolyline) {
+                map.removeLayer(routePolyline);
+            }
+
+            const filteredSpots = dayFilter === 0 
+                ? travelData.timeline 
+                : travelData.timeline.filter(item => item.day === dayFilter);
+
+            const latLngs = [];
+
+            filteredSpots.forEach((spot, idx) => {
+                latLngs.push([spot.lat, spot.lng]);
+
+                // Create custom color-coded HTML pin marker
+                const customIcon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `
+                        <div class="marker-pin" style="background-color: ${spot.color}">
+                            <span class="marker-custom-number">${idx + 1}</span>
+                        </div>
+                    `,
+                    iconSize: [30, 42],
+                    iconAnchor: [15, 42]
+                });
+
+                const marker = L.marker([spot.lat, spot.lng], { icon: customIcon }).addTo(markersGroup);
+
+                // Marker Popup HTML
+                const popupContent = `
+                    <div class="p-2 max-w-[220px]">
+                        <div class="text-[10px] font-bold text-teal-600">${spot.day}일차 • ${spot.time}</div>
+                        <h4 class="font-bold text-sm text-slate-800 mt-0.5">${spot.title}</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">${spot.desc}</p>
+                        <a href="${spot.gmaps}" target="_blank" rel="noopener" class="mt-2 text-xs text-white bg-danang-600 hover:bg-danang-700 px-2.5 py-1 rounded inline-block text-center w-full font-medium shadow-sm">
+                            <i class="fa-solid fa-diamond-turn-right mr-1"></i>구글지도 길찾기
+                        </a>
+                    </div>
+                `;
+
+                marker.bindPopup(popupContent);
+
+                // Click marker -> Scroll to corresponding timeline card
+                marker.on('click', () => {
+                    const cardElem = document.getElementById(`card-${spot.id}`);
+                    if (cardElem) {
+                        cardElem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        cardElem.classList.add('ring-2', 'ring-danang-500');
+                        setTimeout(() => cardElem.classList.remove('ring-2', 'ring-danang-500'), 2000);
+                    }
+                });
+            });
+
+            // Draw connecting route line if items > 1
+            if (latLngs.length > 1) {
+                routePolyline = L.polyline(latLngs, {
+                    color: '#0d9488',
+                    weight: 3.5,
+                    opacity: 0.8,
+                    dashArray: '6, 8'
+                }).addTo(map);
+            }
+
+            // Adjust map view bounds to fit markers
+            if (latLngs.length > 0) {
+                const bounds = L.latLngBounds(latLngs);
+                map.fitBounds(bounds, { padding: [40, 40] });
+            }
+        }
+
+        /* Render Timeline Cards in Left Column */
+        function renderTimelineCards(dayFilter) {
+            const container = document.getElementById('timeline-cards-container');
+            container.innerHTML = '';
+
+            const filteredSpots = dayFilter === 0 
+                ? travelData.timeline 
+                : travelData.timeline.filter(item => item.day === dayFilter);
+
+            let currentDayHeader = 0;
+
+            filteredSpots.forEach((spot, index) => {
+                // If rendering "All Days", insert Day Divider Headers
+                if (dayFilter === 0 && spot.day !== currentDayHeader) {
+                    currentDayHeader = spot.day;
+                    const dayTitles = ["", "1일차 : 다낭 시내 & 야시장", "2일차 : 바나힐 & 미케비치", "3일차 : 오행산 & 호이안 고도시", "4일차 : 쇼핑 & 귀국 준비"];
+                    const headerHtml = `
+                        <div class="pt-3 pb-1 flex items-center space-x-2">
+                            <span class="bg-danang-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">${spot.day}일차</span>
+                            <span class="text-xs font-bold text-slate-600">${dayTitles[spot.day]}</span>
+                            <div class="flex-grow border-b border-slate-200"></div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', headerHtml);
+                }
+
+                // Referenced Badge tag
+                let refBadge = '';
+                if (spot.refType === 'gourmet') refBadge = `<span class="bg-red-50 text-red-600 border border-red-200 text-[10px] font-semibold px-2 py-0.5 rounded">맛집 연동</span>`;
+                if (spot.refType === 'massage') refBadge = `<span class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-semibold px-2 py-0.5 rounded">마사지 연동</span>`;
+                if (spot.refType === 'shopping') refBadge = `<span class="bg-amber-50 text-amber-600 border border-amber-200 text-[10px] font-semibold px-2 py-0.5 rounded">쇼핑 연동</span>`;
+
+                const cardHtml = `
+                    <div id="card-${spot.id}" onclick="focusMapMarker('${spot.id}', ${spot.lat}, ${spot.lng})" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition-all cursor-pointer group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 bottom-0 w-1.5" style="background-color: ${spot.color}"></div>
+                        <div class="flex items-start justify-between pl-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-extrabold text-danang-700 bg-danang-50 px-2 py-0.5 rounded border border-danang-100">
+                                    ${spot.time}
+                                </span>
+                                <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                                ${refBadge}
+                            </div>
+                            <span class="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full font-medium">
+                                <i class="fa-solid ${spot.icon} mr-1"></i>${spot.category}
+                            </span>
+                        </div>
+
+                        <div class="pl-2 mt-2">
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-danang-600 transition-colors">
+                                ${spot.title}
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${spot.desc}</p>
+                            
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs gap-2">
+                                <span class="text-slate-500"><i class="fa-solid fa-wallet text-amber-500 mr-1"></i>${spot.cost}</span>
+                                <a href="${spot.gmaps}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-danang-600 hover:text-danang-800 font-semibold inline-flex items-center space-x-1 hover:underline">
+                                    <span>구글지도 보기</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        /* Focus Map Marker when Timeline Card is Clicked */
+        function focusMapMarker(id, lat, lng) {
+            map.panTo([lat, lng]);
+            map.setZoom(14);
+            markersGroup.eachLayer(layer => {
+                if (layer.getPopup() && layer.getPopup().getContent().includes(id)) {
+                    layer.openPopup();
+                }
+            });
+        }
+
+        /* Day Filter Button Handler */
+        function filterDay(day) {
+            currentDayFilter = day;
+            document.querySelectorAll('.day-filter-btn').forEach((btn, i) => {
+                if (i === day) {
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                    btn.classList.add('bg-danang-600', 'text-white', 'shadow');
+                } else {
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                    btn.classList.remove('bg-danang-600', 'text-white', 'shadow');
+                }
+            });
+
+            const labels = ["전체 4일 동선", "1일차 시내/야시장 동선", "2일차 바나힐/해변 동선", "3일차 호이안 고도시 동선", "4일차 쇼핑/귀국 동선"];
+            document.getElementById('current-day-label').innerText = labels[day];
+
+            renderTimelineCards(day);
+            updateMapMarkers(day);
+        }
+
+        /* Switch Main Navigation Tabs */
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.main-view').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'text-danang-800', 'shadow');
+                btn.classList.add('hover:bg-white/10', 'text-teal-100');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('active', 'bg-white', 'text-danang-800', 'shadow');
+            activeBtn.classList.remove('hover:bg-white/10', 'text-teal-100');
+
+            if (tabName === 'timeline') {
+                setTimeout(() => map.invalidateSize(), 200);
+            }
+        }
+
+        /* Render Gourmet Grid */
+        function renderGourmetGrid(filter) {
+            const grid = document.getElementById('gourmet-grid');
+            grid.innerHTML = '';
+
+            const list = filter === 'included' 
+                ? travelData.gourmet.filter(item => item.inTimeline)
+                : travelData.gourmet;
+
+            list.forEach(item => {
+                const badge = item.inTimeline 
+                    ? `<span class="bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold px-2 py-0.5 rounded"><i class="fa-solid fa-calendar-check mr-1"></i>일정 포함 (${item.timelineRef})</span>`
+                    : `<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">${item.timelineRef}</span>`;
+
+                const html = `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-bold text-slate-800 text-base">${item.name}</h3>
+                                ${badge}
+                            </div>
+                            <span class="text-xs text-danang-600 font-semibold block mt-1"><i class="fa-solid fa-tag mr-1"></i>${item.type}</span>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+                            <div class="mt-2 bg-slate-50 p-2 rounded text-xs text-slate-700">
+                                <strong>추천 메뉴:</strong> ${item.menu}
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 truncate max-w-[180px]"><i class="fa-solid fa-location-dot mr-1"></i>${item.address}</span>
+                            <a href="${item.gmaps}" target="_blank" class="text-danang-600 hover:underline font-bold whitespace-nowrap">지도 보기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function filterGourmet(type) {
+            document.querySelectorAll('.gourmet-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-danang-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            document.getElementById(`gourmet-filter-${type}`).classList.add('active', 'bg-danang-600', 'text-white');
+            renderGourmetGrid(type);
+        }
+
+        /* Render Massage Grid */
+        function renderMassageGrid(filter) {
+            const grid = document.getElementById('massage-grid');
+            grid.innerHTML = '';
+
+            const list = filter === 'included' 
+                ? travelData.massage.filter(item => item.inTimeline)
+                : travelData.massage;
+
+            list.forEach(item => {
+                const badge = item.inTimeline 
+                    ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded"><i class="fa-solid fa-calendar-check mr-1"></i>일정 포함 (${item.timelineRef})</span>`
+                    : `<span class="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded">${item.timelineRef}</span>`;
+
+                const html = `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-bold text-slate-800 text-base">${item.name}</h3>
+                                ${badge}
+                            </div>
+                            <div class="flex items-center space-x-1 text-amber-400 text-xs mt-1">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="font-bold text-slate-700">${item.rating}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+                            <div class="mt-2 bg-emerald-50/60 p-2 rounded text-xs text-emerald-900 border border-emerald-100">
+                                <strong>예약 팁:</strong> ${item.tip}
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 truncate max-w-[180px]"><i class="fa-solid fa-location-dot mr-1"></i>${item.address}</span>
+                            <a href="${item.gmaps}" target="_blank" class="text-danang-600 hover:underline font-bold whitespace-nowrap">지도 보기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function filterMassage(type) {
+            document.querySelectorAll('.massage-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-danang-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            document.getElementById(`massage-filter-${type}`).classList.add('active', 'bg-danang-600', 'text-white');
+            renderMassageGrid(type);
+        }
+
+        /* Render Shopping List Grid */
+        function renderShoppingGrid() {
+            const grid = document.getElementById('shopping-grid');
+            grid.innerHTML = '';
+
+            travelData.shopping.forEach(item => {
+                const html = `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="shop-check-${item.id}" onchange="toggleCheck('${item.id}')" class="w-4 h-4 rounded text-danang-600 focus:ring-danang-500">
+                                    <span class="font-bold text-slate-800 text-sm">${item.name}</span>
+                                </label>
+                            </div>
+                            <span class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 font-semibold px-2 py-0.5 rounded inline-block mt-2">
+                                <i class="fa-solid fa-store mr-1"></i>구매처: ${item.place}
+                            </span>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-danang-700">${item.priceVnd}</span>
+                            <span class="text-slate-500 font-medium">${item.priceKrw}</span>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        /* Render Pre-trip Checklist */
+        function renderPrepChecklist() {
+            const container = document.getElementById('prep-checklist-container');
+            container.innerHTML = '';
+
+            travelData.prep.forEach(item => {
+                const html = `
+                    <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="prep-check-${item.id}" onchange="toggleCheck('${item.id}')" class="w-4 h-4 rounded text-danang-600 focus:ring-danang-500">
+                            <span class="text-xs sm:text-sm text-slate-800 font-medium">${item.title}</span>
+                        </div>
+                        <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-semibold">${item.category}</span>
+                    </label>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        /* Local Storage persistence for checkboxes */
+        function toggleCheck(id) {
+            const isChecked = document.getElementById(`shop-check-${id}`)?.checked || document.getElementById(`prep-check-${id}`)?.checked;
+            localStorage.setItem(`check_${id}`, isChecked);
+        }
+
+        function loadCheckedState() {
+            travelData.shopping.forEach(item => {
+                const checked = localStorage.getItem(`check_${item.id}`) === 'true';
+                const checkbox = document.getElementById(`shop-check-${item.id}`);
+                if (checkbox) checkbox.checked = checked;
+            });
+
+            travelData.prep.forEach(item => {
+                const checked = localStorage.getItem(`check_${item.id}`) === 'true';
+                const checkbox = document.getElementById(`prep-check-${item.id}`);
+                if (checkbox) checkbox.checked = checked;
+            });
+        }
+
+        /* Currency Exchange Calculator Function */
+        function convertCurrency(type) {
+            const vndInput = document.getElementById('calc-vnd');
+            const krwInput = document.getElementById('calc-krw');
+
+            if (type === 'vnd') {
+                const vnd = parseFloat(vndInput.value) || 0;
+                krwInput.value = Math.round(vnd / 20);
+            } else {
+                const krw = parseFloat(krwInput.value) || 0;
+                vndInput.value = Math.round(krw * 20);
+            }
+        }
+    </script>
+</body>
+</html>
